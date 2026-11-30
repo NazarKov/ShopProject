@@ -43,10 +43,10 @@
                 <Border Background="#2A2A2A"
                     CornerRadius="2"
                     Padding="10">
-                    <Image Width="100"
+                    <Image Width="100" 
                        Height="100"
                        HorizontalAlignment="Center"
-                       gif:AnimationBehavior.SourceUri="..\..\..\Resource\gif\Loading.gif"/>
+                       gif:AnimationBehavior.SourceUri="..\..\..\..\..\Resource\gif\Loading.gif"/>
                 </Border>
 
             </StackPanel>

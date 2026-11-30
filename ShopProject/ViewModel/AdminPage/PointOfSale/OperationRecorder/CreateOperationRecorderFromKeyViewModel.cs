@@ -3,17 +3,17 @@ using ShopProject.Infrastructure.Mvvm.Interface;
 using ShopProject.Model.Domain.Notification;
 using ShopProject.Model.Navigation;
 using ShopProject.Model.UI.OperationRecorder;
-using ShopProject.Services.Infrastructure.Mediator;
-using ShopProject.Services.Infrastructure.Mediator.Notifications;
-using ShopProject.Services.Modules.Common.Interface;
-using ShopProject.Services.Modules.Domain.OperationRecorder.Interface;
-using ShopProject.Services.Modules.Mapping.OperationRecorder;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using ShopProject.Services.Infrastructure.Mediator.Notifications;
+using ShopProject.Services.Infrastructure.Mediator;
+using ShopProject.Services.Modules.Common.Interface;
+using ShopProject.Services.Modules.Domain.OperationRecorder.Interface;
+using ShopProject.Services.Modules.Mapping.OperationRecorder;
 
 namespace ShopProject.ViewModel.AdminPage.PointOfSale.OperationRecorder
 {

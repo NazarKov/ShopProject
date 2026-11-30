@@ -3,7 +3,7 @@ using ShopProject.Infrastructure.Mvvm.Interface;
 using ShopProject.Services.Integration.Printing.Interface;
 using ShopProject.Services.Modules.Domain.Product.Interface;
 using System;
-using System.Threading.Tasks; 
+using System.Threading.Tasks;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 

@@ -1,21 +1,20 @@
 ﻿using ShopProject.Model.UI.TaxObject;
 using ShopProject.Model.UI.User;
-using ShopProject.Services.Modules.Mapping.SignatureKey;
-using ShopProject.Services.Modules.Mapping.TaxObject;
-using ShopProject.Services.Modules.Mapping.UserRole;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ShopProject.Services.Modules.Mapping.SignatureKey;
+using ShopProject.Services.Modules.Mapping.UserRole;
 
 namespace ShopProject.Services.Modules.Mapping.User
 {
     internal static class UiUserMappingExtensions
     {
-        public static ShopProject.Model.Domain.User.User ToUser(this UserModel item)
+        public static Model.Domain.User.User ToUser(this UserModel item)
         {
-            var result = new ShopProject.Model.Domain.User.User()
+            var result = new Model.Domain.User.User()
             {
                 Status = item.Status,
                 AutomaticLogin = item.AutomaticLogin,
@@ -38,7 +37,7 @@ namespace ShopProject.Services.Modules.Mapping.User
             }
             return result;
         }
-        public static UserModel ToUserModel(this ShopProject.Model.Domain.User.User item)
+        public static UserModel ToUserModel(this Model.Domain.User.User item)
         {
             var result = new UserModel()
             {
@@ -63,7 +62,7 @@ namespace ShopProject.Services.Modules.Mapping.User
             }
             return result;
         }
-        public static IEnumerable<UserModel> ToUserModel(this IEnumerable<ShopProject.Model.Domain.User.User> items)
+        public static IEnumerable<UserModel> ToUserModel(this IEnumerable<Model.Domain.User.User> items)
         {
             var result = new List<UserModel>();
             foreach (var item in items)
@@ -73,7 +72,7 @@ namespace ShopProject.Services.Modules.Mapping.User
             return result;
         }
 
-        public static IEnumerable<UserSelectItemModel> ToUserSelectItemModel(this IEnumerable<ShopProject.Model.Domain.User.User> items)
+        public static IEnumerable<UserSelectItemModel> ToUserSelectItemModel(this IEnumerable<Model.Domain.User.User> items)
         {
             var result = new List<UserSelectItemModel>();
             foreach (var item in items)
@@ -82,9 +81,9 @@ namespace ShopProject.Services.Modules.Mapping.User
             }
             return result;
         }
-        public static IEnumerable<ShopProject.Model.Domain.User.User> ToUserModel(this IEnumerable<UserSelectItemModel> items)
+        public static IEnumerable<Model.Domain.User.User> ToUserModel(this IEnumerable<UserSelectItemModel> items)
         {
-            var result = new List<ShopProject.Model.Domain.User.User>();
+            var result = new List<Model.Domain.User.User>();
             foreach (var item in items)
             {
                 result.Add(item.User.ToUser());

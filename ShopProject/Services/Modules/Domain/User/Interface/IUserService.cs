@@ -1,10 +1,8 @@
 ﻿using ShopProject.Model.Domain.Paginator;
-using ShopProject.Model.Enum;
-using ShopProject.Model.UI.OperationRecorder;
-using ShopProject.Services.Modules.Common;
-using System.Collections.Generic; 
+using ShopProject.Model.Enum; 
 using System.Threading.Tasks;
 using UserModel = ShopProject.Model.Domain.User.User;
+using ShopProject.Services.Modules.Common;
 
 namespace ShopProject.Services.Modules.Domain.User.Interface
 {
@@ -12,7 +10,7 @@ namespace ShopProject.Services.Modules.Domain.User.Interface
     {
         public Task<OperationResult<Paginator<UserModel, TypeStatusUser>>> GetPageColumn(int page, int countColumn, TypeStatusUser status);
         public Task<OperationResult<Paginator<UserModel, TypeStatusUser>>> SearchByName(string item, int page, int countColumn, TypeStatusUser status); 
-        public Task<OperationResult<UserModel>> CreateUser(string login, string email, string name, string password, string pathKey, string passwordKey, ShopProject.Model.Domain.UserRole.UserRole role);
+        public Task<OperationResult<UserModel>> CreateUser(string login, string email, string name, string password, string pathKey, string passwordKey, Model.Domain.UserRole.UserRole role);
         public Task<OperationResult<UserModel>> UpdateUser(UserModel user, string pathKey, string passwordKey, bool isdeleteKey = false);
         public Task<OperationResult<bool>> LogIn(string login, string password); 
         public Task<OperationResult<bool>> UpdateParameter(string parameter, object value, UserModel item);   

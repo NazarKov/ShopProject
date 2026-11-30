@@ -40,6 +40,8 @@ using ShopProjectWebServer.Services.Modules.Domain.ProductCodeUKTZED;
 using ShopProjectWebServer.Services.Modules.Domain.ProductCodeUKTZED.Interface;
 using ShopProjectWebServer.Services.Modules.Domain.ProductUnit;
 using ShopProjectWebServer.Services.Modules.Domain.ProductUnit.Interface;
+using ShopProjectWebServer.Services.Modules.Domain.StickerTemplate;
+using ShopProjectWebServer.Services.Modules.Domain.StickerTemplate.Interface;
 using ShopProjectWebServer.Services.Modules.Domain.TaxObject;
 using ShopProjectWebServer.Services.Modules.Domain.TaxObject.Interface;
 using ShopProjectWebServer.Services.Modules.Domain.User;
@@ -70,6 +72,7 @@ namespace ShopProjectWebServer.Extensions
             services.AddScoped<IElectronicSignatureKeyServise, ElectronicSignatureKeyService>();
             services.AddScoped<IDiscountService, DiscountService>();
             services.AddScoped<IBootStrapService, BootStrapService>();
+            services.AddScoped<IStickerTemplateService, StickerTemplateService>();
            // services.AddScoped<IGiftCertificatesServise, GiftCertificatesService>();
 
             services.AddScoped<ShopProjectWebServer.Api.Validation.Interface.IValidator<CreateProductDto>,CreateProductValidator>();

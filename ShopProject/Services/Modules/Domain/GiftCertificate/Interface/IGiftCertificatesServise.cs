@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ShopProject.Services.Modules.ModelService.GiftCertificate.Interface
+namespace ShopProject.Services.Modules.Domain.GiftCertificate.Interface
 {
     internal interface IGiftCertificatesServise
     {

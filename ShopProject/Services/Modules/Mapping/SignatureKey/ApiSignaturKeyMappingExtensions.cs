@@ -1,5 +1,5 @@
 ﻿using ShopProject.Model.Domain.SignatureKey;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.SignatureKey;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.SignatureKey;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,9 +10,9 @@ namespace ShopProject.Services.Modules.Mapping.SignatureKey
 {
     public static class ApiSignaturKeyMappingExtensions
     {
-        public static ShopProject.Model.Domain.SignatureKey.SignatureKey ToSignatureKey(this SignatureKeyDto signatureKey)
+        public static Model.Domain.SignatureKey.SignatureKey ToSignatureKey(this SignatureKeyDto signatureKey)
         {
-            return new ShopProject.Model.Domain.SignatureKey.SignatureKey()
+            return new Model.Domain.SignatureKey.SignatureKey()
             {
                 Signature = signatureKey.Signature,
                 SignaturePassword = signatureKey.SignaturePassword,
@@ -21,7 +21,7 @@ namespace ShopProject.Services.Modules.Mapping.SignatureKey
             };
         }
 
-        public static SignatureKeyDto ToSignatureKeyDto(this ShopProject.Model.Domain.SignatureKey.SignatureKey signatureKey)
+        public static SignatureKeyDto ToSignatureKeyDto(this Model.Domain.SignatureKey.SignatureKey signatureKey)
         {
             return new SignatureKeyDto()
             {

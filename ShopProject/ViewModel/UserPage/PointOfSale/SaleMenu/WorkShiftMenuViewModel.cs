@@ -4,16 +4,7 @@ using ShopProject.Infrastructure.Mvvm.Interface;
 using ShopProject.Model.Enum;
 using ShopProject.Model.Navigation;
 using ShopProject.Model.UI.Operation;
-using ShopProject.Model.UI.WorkingShift;
-using ShopProject.Services.Infrastructure.Mediator;
-using ShopProject.Services.Modules.Common;
-using ShopProject.Services.Modules.Common.Interface;
-using ShopProject.Services.Modules.Control.Interface;
-using ShopProject.Services.Modules.Domain.OperationRecorder.Interface;
-using ShopProject.Services.Modules.Domain.PoinOfSale.SaleMenu.Interface;
-using ShopProject.Services.Modules.Domain.User.Interface;
-using ShopProject.Services.Modules.Mapping.Operation;
-using ShopProject.Services.Modules.Mapping.WorkingShift;
+using ShopProject.Model.UI.WorkingShift; 
 using ShopProject.View.UserPage.PointOfSale.SaleMenu;
 using System;
 using System.Collections.ObjectModel;
@@ -22,6 +13,13 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using ShopProject.Services.Infrastructure.Mediator;
+using ShopProject.Services.Modules.Common.Interface;
+using ShopProject.Services.Modules.Control.Interface;
+using ShopProject.Services.Modules.Domain.PoinOfSale.SaleMenu.Interface;
+using ShopProject.Services.Modules.Domain.User.Interface;
+using ShopProject.Services.Modules.Mapping.Operation;
+using ShopProject.Services.Modules.Mapping.WorkingShift;
 
 namespace ShopProject.ViewModel.UserPage.PointOfSale.SaleMenu
 {

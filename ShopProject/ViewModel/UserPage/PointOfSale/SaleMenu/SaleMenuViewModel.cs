@@ -4,15 +4,7 @@ using ShopProject.Infrastructure.Mvvm.Interface;
 using ShopProject.Model.Enum;
 using ShopProject.Model.Navigation;
 using ShopProject.Model.UI.Operation;
-using ShopProject.Model.UI.Product;
-using ShopProject.Services.Infrastructure.Mediator;
-using ShopProject.Services.Modules.Common;
-using ShopProject.Services.Modules.Common.Interface;
-using ShopProject.Services.Modules.Control.Interface;
-using ShopProject.Services.Modules.Domain.PoinOfSale.SaleMenu.Interface;
-using ShopProject.Services.Modules.Domain.Product.Interface;
-using ShopProject.Services.Modules.Mapping.Operation;
-using ShopProject.Services.Modules.Mapping.Product;
+using ShopProject.Model.UI.Product; 
 using ShopProject.View.UserPage.PointOfSale.SaleMenu.PaymentMethod;
 using System;
 using System.Collections.ObjectModel;
@@ -22,6 +14,14 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using ShopProject.Services.Infrastructure.Mediator;
+using ShopProject.Services.Modules.Common.Enum;
+using ShopProject.Services.Modules.Common.Interface;
+using ShopProject.Services.Modules.Control.Interface;
+using ShopProject.Services.Modules.Domain.PoinOfSale.SaleMenu.Interface;
+using ShopProject.Services.Modules.Domain.Product.Interface;
+using ShopProject.Services.Modules.Mapping.Operation;
+using ShopProject.Services.Modules.Mapping.Product;
 
 namespace ShopProject.ViewModel.UserPage.PointOfSale.SaleMenu
 {
@@ -173,11 +173,11 @@ namespace ShopProject.ViewModel.UserPage.PointOfSale.SaleMenu
                     OperationSaleInfo.Products = temp;
                 }
             }
-            else if (result.IsError && result.ErrorType == Services.Modules.Common.Enum.ErrorType.Validation)
+            else if (result.IsError && result.ErrorType == ErrorType.Validation)
             {
                 return;
             }
-            else if (result.IsError && result.ErrorType == Services.Modules.Common.Enum.ErrorType.DeleteBarCode)
+            else if (result.IsError && result.ErrorType == ErrorType.DeleteBarCode)
             {
                 if (OperationSaleInfo.Products.Count() != 0)
                 {

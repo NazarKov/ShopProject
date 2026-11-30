@@ -1,7 +1,7 @@
 ﻿using ShopProject.Model.Domain.Operation;
 using ShopProject.Model.Domain.Setting;
 using ShopProject.Model.Domain.WorkingShift;
-using ShopProject.Model.Enum;
+using ShopProject.Model.Enum; 
 using ShopProject.Services.Integration.Network.WebServerApi.Interface;
 using ShopProject.Services.Integration.Printing;
 using ShopProject.Services.Integration.Printing.Interface;
@@ -83,7 +83,7 @@ namespace ShopProject.Services.Modules.Domain.PoinOfSale.SaleMenu
                 };
                 if (response.Data == null)
                 {
-                    shift.MACCreateAt = new ShopProject.Model.Domain.MediaAccessControl.MediaAccessControl();
+                    shift.MACCreateAt = new Model.Domain.MediaAccessControl.MediaAccessControl();
                 }
                 else
                 {

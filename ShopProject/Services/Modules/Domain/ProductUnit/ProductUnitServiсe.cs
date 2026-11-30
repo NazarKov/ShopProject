@@ -1,17 +1,16 @@
-﻿using ShopProject.Model.Domain.Paginator;  
-using ShopProject.Model.Enum;
-using ShopProject.Model.UI.Product;
+﻿using ShopProject.Model.Domain.Paginator;
+using ShopProject.Model.Enum; 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using ProductUnitModel = ShopProject.Model.Domain.ProductUnit.ProductUnit;
 using ShopProject.Services.Integration.Network.WebServerApi.Interface;
-using ShopProject.Services.Modules.Common;
 using ShopProject.Services.Modules.Common.Enum;
+using ShopProject.Services.Modules.Common;
 using ShopProject.Services.Modules.Domain.ProductUnit.Interface;
 using ShopProject.Services.Modules.Mapping.ProductUnit;
 using ShopProject.Services.Modules.Session.Interface;
-using System;
-using System.Collections.Generic;
-using System.Linq; 
-using System.Threading.Tasks; 
-using ProductUnitModel = ShopProject.Model.Domain.ProductUnit.ProductUnit;
 
 namespace ShopProject.Services.Modules.Domain.ProductUnit
 {
@@ -267,7 +266,7 @@ namespace ShopProject.Services.Modules.Domain.ProductUnit
         }
 
 
-        public async Task<IEnumerable<ShopProject.Model.Domain.ProductUnit.ProductUnit>> GetFromSession()
+        public async Task<IEnumerable<ProductUnitModel>> GetFromSession()
         {
             var codes = _sessionService.ProductUnits;
             if (codes != null)
@@ -293,12 +292,12 @@ namespace ShopProject.Services.Modules.Domain.ProductUnit
 
             throw new Exception("Невдалося завантажити одиниці виміру");
         } 
-        public void SetUnitOnSession(ShopProject.Model.Domain.ProductUnit.ProductUnit item)
+        public void SetUnitOnSession(ProductUnitModel item)
         {
             _sessionService.UpdateProductUnit = item;
         }
 
-        public ShopProject.Model.Domain.ProductUnit.ProductUnit GetUnitFromSession()
+        public ProductUnitModel GetUnitFromSession()
         {
             var result = _sessionService.UpdateProductUnit;
 

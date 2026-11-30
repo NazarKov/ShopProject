@@ -1,16 +1,11 @@
 ﻿using ShopProject.Controls.MessegeBox.Enum;
-using ShopProject.Controls.Paginator; 
+using ShopProject.Controls.Paginator;
 using ShopProject.Infrastructure.Mvvm;
 using ShopProject.Infrastructure.Mvvm.Command;
 using ShopProject.Infrastructure.Mvvm.Interface;
 using ShopProject.Model.Enum;
 using ShopProject.Model.Navigation;
 using ShopProject.Model.UI.TaxObject;
-using ShopProject.Services.Infrastructure.Mediator;
-using ShopProject.Services.Modules.Common.Interface;
-using ShopProject.Services.Modules.Control.Interface;
-using ShopProject.Services.Modules.Domain.PoinOfSale.TaxObject.Interface;
-using ShopProject.Services.Modules.Mapping.TaxObject;
 using ShopProject.View.AdminPage.PointOfSale.TaxObject;
 using System;
 using System.Collections;
@@ -20,6 +15,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using ShopProject.Services.Infrastructure.Mediator;
+using ShopProject.Services.Modules.Common.Interface;
+using ShopProject.Services.Modules.Control.Interface;
+using ShopProject.Services.Modules.Domain.PoinOfSale.TaxObject.Interface;
+using ShopProject.Services.Modules.Mapping.TaxObject;
 
 namespace ShopProject.ViewModel.AdminPage.PointOfSale.TaxObject
 {

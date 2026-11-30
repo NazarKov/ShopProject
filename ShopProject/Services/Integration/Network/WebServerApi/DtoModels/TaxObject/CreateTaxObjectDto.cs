@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
-namespace ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.ObjectOwner
+namespace ShopProject.Services.Integration.Network.WebServerApi.DtoModels.TaxObject
 {
     public class CreateTaxObjectDto
     {

@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
-namespace ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.ProductCodeUKTZED
+namespace ShopProject.Services.Integration.Network.WebServerApi.DtoModels.ProductCodeUKTZED
 {
     public class UpdateProductCodeUKTZEDDto
     {

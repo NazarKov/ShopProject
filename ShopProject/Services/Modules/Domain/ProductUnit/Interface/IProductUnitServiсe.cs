@@ -1,8 +1,8 @@
 ﻿using ShopProject.Model.Domain.Paginator;
 using ShopProject.Model.Domain.ProductUnit;
 using ShopProject.Model.Enum;
-using ShopProject.Services.Modules.Common; 
-using System.Collections.Generic; 
+using ShopProject.Services.Modules.Common;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using ProductUnitModel = ShopProject.Model.Domain.ProductUnit.ProductUnit;
 
@@ -20,8 +20,8 @@ namespace ShopProject.Services.Modules.Domain.ProductUnit.Interface
 
         public Task<OperationResult<Paginator<ProductUnitModel, TypeStatusUnit>>> SearchByBarCode(string item, int page, int countColumn, TypeStatusUnit status);
 
-        public Task<IEnumerable<ShopProject.Model.Domain.ProductUnit.ProductUnit>> GetFromSession();
-        public void SetUnitOnSession(ShopProject.Model.Domain.ProductUnit.ProductUnit item);
-        public ShopProject.Model.Domain.ProductUnit.ProductUnit GetUnitFromSession();
+        public Task<IEnumerable<ProductUnitModel>> GetFromSession();
+        public void SetUnitOnSession(ProductUnitModel item);
+        public ProductUnitModel GetUnitFromSession();
     }
 }

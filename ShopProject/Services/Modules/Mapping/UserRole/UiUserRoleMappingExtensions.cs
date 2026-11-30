@@ -9,16 +9,16 @@ namespace ShopProject.Services.Modules.Mapping.UserRole
 {
     internal static class UiUserRoleMappingExtensions
     {
-        public static ShopProject.Model.Domain.UserRole.UserRole ToUserRole(this UserRoleModel item)
+        public static Model.Domain.UserRole.UserRole ToUserRole(this UserRoleModel item)
         {
-            return new ShopProject.Model.Domain.UserRole.UserRole()
+            return new Model.Domain.UserRole.UserRole()
             {
                 ID = item.ID,
                 NameRole = item.NameRole,
                 TypeAccess = item.TypeAccess,
             };
         }
-        public static UserRoleModel ToUserRoleModel(this ShopProject.Model.Domain.UserRole.UserRole item)
+        public static UserRoleModel ToUserRoleModel(this Model.Domain.UserRole.UserRole item)
         {
             return new UserRoleModel()
             {
@@ -27,7 +27,7 @@ namespace ShopProject.Services.Modules.Mapping.UserRole
                 TypeAccess = item.TypeAccess,
             };
         }
-        public static IEnumerable<UserRoleModel> ToUserRoleModel(this IEnumerable<ShopProject.Model.Domain.UserRole.UserRole> items)
+        public static IEnumerable<UserRoleModel> ToUserRoleModel(this IEnumerable<Model.Domain.UserRole.UserRole> items)
         {
             var result = new List<UserRoleModel>();
             foreach (var item in items) 

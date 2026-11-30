@@ -21,7 +21,7 @@ namespace ShopProject.View.Common.Main
     {
         public MainView()
         {
-            InitializeComponent();
+            InitializeComponent(); 
         }
         private void MinimizeButton_Click(
          object sender,
@@ -47,6 +47,6 @@ namespace ShopProject.View.Common.Main
             RoutedEventArgs e)
         {
             Close();
-        }
+        } 
     }
 }

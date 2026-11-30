@@ -1,7 +1,5 @@
 ﻿using ShopProjectDataBase.Entities;
-using ShopProjectDataBase.Helper; 
-using ShopProjectWebServer.DataBase.Helpers;
-using System.Linq.Expressions;
+using ShopProjectDataBase.Helper;  
 
 namespace ShopProjectWebServer.DataBase.Interface.EntityInterface
 {
@@ -13,6 +11,8 @@ namespace ShopProjectWebServer.DataBase.Interface.EntityInterface
         Task UpdateAsync(ProductEntity item);
         Task UpdateRangeAsync(IEnumerable<ProductEntity> items);
         Task UpdateParameterAsync(ProductEntity item , string parameter , object value);
+        Task UpdateParameterRangeAsync(IEnumerable<ProductEntity> products, string nameParameter, object valueParameter);
+        
         void Delete(ProductEntity item);
 
         public int GetCountStatusProduct(TypeStatusProduct status);

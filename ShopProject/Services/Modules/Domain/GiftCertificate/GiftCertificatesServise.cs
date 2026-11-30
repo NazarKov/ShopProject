@@ -1,12 +1,8 @@
-﻿using ShopProject.Helpers;
-using ShopProject.Model.Domain.GiftCertificate;
-using ShopProject.Model.Domain.Paginator;
+﻿using ShopProject.Model.Domain.Paginator;
 using ShopProject.Model.Enum;
 using ShopProject.Services.Integration.Network.WebServerApi.Interface;
+using ShopProject.Services.Modules.Domain.GiftCertificate.Interface;
 using ShopProject.Services.Modules.Mapping.GiftCertificate;
-using ShopProject.Services.Modules.ModelService.GiftCertificate.Interface;
-using ShopProject.Services.Modules.NetworkUrlManager;
-using ShopProject.Services.Modules.Setting.Interface; 
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -14,9 +10,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
-using ZXing.Aztec.Internal;
 
-namespace ShopProject.Services.Modules.ModelService.GiftCertificate
+namespace ShopProject.Services.Modules.Domain.GiftCertificate
 {
     internal class GiftCertificatesServise : IGiftCertificatesServise
     {
@@ -55,13 +50,13 @@ namespace ShopProject.Services.Modules.ModelService.GiftCertificate
         //    }
         //}
 
-        public async Task<Paginator<ShopProject.Model.Domain.GiftCertificate.GiftCertificate,TypeStatusGiftCertificate>> GetGiftCertificatePageColumn(int page, int countColumn, TypeStatusGiftCertificate status)
+        public async Task<Paginator<Model.Domain.GiftCertificate.GiftCertificate,TypeStatusGiftCertificate>> GetGiftCertificatePageColumn(int page, int countColumn, TypeStatusGiftCertificate status)
         {
             try
             {
                 var result = await _webServerService.DataBase.GiftCertificatesController.GetGiftCertificatePageColumn(_token, page, countColumn, status);
 
-                var paginator = new Paginator<ShopProject.Model.Domain.GiftCertificate.GiftCertificate, TypeStatusGiftCertificate>()
+                var paginator = new Paginator<Model.Domain.GiftCertificate.GiftCertificate, TypeStatusGiftCertificate>()
                 {
                     Data = result.Data.ToGiftCertificate(),
                     DataType = result.DataType,
@@ -73,17 +68,17 @@ namespace ShopProject.Services.Modules.ModelService.GiftCertificate
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
-                return new Paginator<ShopProject.Model.Domain.GiftCertificate.GiftCertificate, TypeStatusGiftCertificate>();
+                return new Paginator<Model.Domain.GiftCertificate.GiftCertificate, TypeStatusGiftCertificate>();
             }
         }
 
-        public async Task<Paginator<ShopProject.Model.Domain.GiftCertificate.GiftCertificate, TypeStatusGiftCertificate>> SearchByName(string item, int page, int countColumn, TypeStatusGiftCertificate status)
+        public async Task<Paginator<Model.Domain.GiftCertificate.GiftCertificate, TypeStatusGiftCertificate>> SearchByName(string item, int page, int countColumn, TypeStatusGiftCertificate status)
         {
             try
             {
                 var result = await _webServerService.DataBase.GiftCertificatesController.GetGiftCertificateByNamePageColumn(_token, item, page, countColumn, status);
 
-                var paginator = new Paginator<ShopProject.Model.Domain.GiftCertificate.GiftCertificate, TypeStatusGiftCertificate>()
+                var paginator = new Paginator<Model.Domain.GiftCertificate.GiftCertificate, TypeStatusGiftCertificate>()
                 {
                     Data = result.Data.ToGiftCertificate(),
                     DataType = result.DataType,
@@ -95,10 +90,10 @@ namespace ShopProject.Services.Modules.ModelService.GiftCertificate
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
-                return new Paginator<ShopProject.Model.Domain.GiftCertificate.GiftCertificate, TypeStatusGiftCertificate>();
+                return new Paginator<Model.Domain.GiftCertificate.GiftCertificate, TypeStatusGiftCertificate>();
             }
         }
-        public async Task<ShopProject.Model.Domain.GiftCertificate.GiftCertificate> SearchByBarCode(string item, TypeStatusGiftCertificate status)
+        public async Task<Model.Domain.GiftCertificate.GiftCertificate> SearchByBarCode(string item, TypeStatusGiftCertificate status)
         {
             try
             {
@@ -107,11 +102,11 @@ namespace ShopProject.Services.Modules.ModelService.GiftCertificate
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
-                return new ShopProject.Model.Domain.GiftCertificate.GiftCertificate();
+                return new Model.Domain.GiftCertificate.GiftCertificate();
             }
         }
 
-        public async Task<bool> SetItemInArhive(ShopProject.Model.Domain.GiftCertificate.GiftCertificate item)
+        public async Task<bool> SetItemInArhive(Model.Domain.GiftCertificate.GiftCertificate item)
         {
             try
             {
@@ -124,9 +119,9 @@ namespace ShopProject.Services.Modules.ModelService.GiftCertificate
             }
         }
 
-        public void ContertIListToList(IList list, List<ShopProject.Model.Domain.GiftCertificate.GiftCertificate> giftCertificates)
+        public void ContertIListToList(IList list, List<Model.Domain.GiftCertificate.GiftCertificate> giftCertificates)
         {
-            foreach (ShopProject.Model.Domain.GiftCertificate.GiftCertificate item in list)
+            foreach (Model.Domain.GiftCertificate.GiftCertificate item in list)
             {
                 giftCertificates.Add(item);
             }

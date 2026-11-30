@@ -1,5 +1,5 @@
-﻿using ShopProject.Services.Modules.Common.Enum; 
-using System.Collections.Generic; 
+﻿using ShopProject.Services.Modules.Common.Enum;
+using System.Collections.Generic;
 
 namespace ShopProject.Services.Modules.Common
 {

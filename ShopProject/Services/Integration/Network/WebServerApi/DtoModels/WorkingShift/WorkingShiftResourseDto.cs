@@ -1,4 +1,4 @@
-﻿using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.MediaAccessControl;
+﻿using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.MediaAccessControl;
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -1,7 +1,7 @@
-﻿using ShopProject.Model.Enum;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.SignatureKey;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.User;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.UserRole;
+﻿using ShopProject.Model.Enum;  
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.SignatureKey;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.User;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.UserRole;
 using ShopProject.Services.Modules.Mapping.SignatureKey;
 using ShopProject.Services.Modules.Mapping.UserRole;
 using System;
@@ -14,9 +14,9 @@ namespace ShopProject.Services.Modules.Mapping.User
 {
     public static class ApiUserMappingExtensions
     {
-        public static ShopProject.Model.Domain.User.User ToUser(this UserDto user, IEnumerable<UserRoleDto> usersRoleDto)
+        public static Model.Domain.User.User ToUser(this UserDto user, IEnumerable<UserRoleDto> usersRoleDto)
         {
-            var result = new ShopProject.Model.Domain.User.User()
+            var result = new Model.Domain.User.User()
             {
                 ID = Guid.Parse(user.ID),
                 AutomaticLogin = user.AutomaticLogin,
@@ -37,9 +37,9 @@ namespace ShopProject.Services.Modules.Mapping.User
             return result;
         }
 
-        public static IEnumerable<ShopProject.Model.Domain.User.User> ToUser(this IEnumerable<UserDto> users,IEnumerable<UserRoleDto> usersRoleDto)
+        public static IEnumerable<Model.Domain.User.User> ToUser(this IEnumerable<UserDto> users,IEnumerable<UserRoleDto> usersRoleDto)
         {
-            var result = new List<ShopProject.Model.Domain.User.User>();
+            var result = new List<Model.Domain.User.User>();
             foreach(var user in users)
             {
                 result.Add(ToUser(user,usersRoleDto));
@@ -47,9 +47,9 @@ namespace ShopProject.Services.Modules.Mapping.User
             return result;
         }
 
-        public static ShopProject.Model.Domain.User.User ToUser(this AuthorizationUserDto user, IEnumerable<UserRoleDto> usersRoleDto)
+        public static Model.Domain.User.User ToUser(this AuthorizationUserDto user, IEnumerable<UserRoleDto> usersRoleDto)
         {
-            var result = new ShopProject.Model.Domain.User.User()
+            var result = new Model.Domain.User.User()
             { 
                 Login = user.Login,
                 AutomaticLogin = user.AutomaticLogin,
@@ -65,7 +65,7 @@ namespace ShopProject.Services.Modules.Mapping.User
             return result;
         }
 
-        public static CreateUserDto ToCreateUserDto(this ShopProject.Model.Domain.User.User user)
+        public static CreateUserDto ToCreateUserDto(this Model.Domain.User.User user)
         {
             var item = new CreateUserDto()
             {
@@ -94,7 +94,7 @@ namespace ShopProject.Services.Modules.Mapping.User
             return item;
         }
 
-        public static UpdateUserDto ToUpdateUserDto(this ShopProject.Model.Domain.User.User user)
+        public static UpdateUserDto ToUpdateUserDto(this Model.Domain.User.User user)
         {
             var item = new UpdateUserDto()
             {
@@ -123,7 +123,7 @@ namespace ShopProject.Services.Modules.Mapping.User
             return item;
         }
 
-        public static UserDto ToUserDto(this ShopProject.Model.Domain.User.User user, IEnumerable<UserRoleDto> usersRoleDto)
+        public static UserDto ToUserDto(this Model.Domain.User.User user, IEnumerable<UserRoleDto> usersRoleDto)
         {
             var result = new UserDto()
             {
@@ -147,7 +147,7 @@ namespace ShopProject.Services.Modules.Mapping.User
             }
             return result;
         }
-        public static IEnumerable<UserDto> ToUserDto(this IEnumerable<ShopProject.Model.Domain.User.User> users, IEnumerable<UserRoleDto> usersRoleDto)
+        public static IEnumerable<UserDto> ToUserDto(this IEnumerable<Model.Domain.User.User> users, IEnumerable<UserRoleDto> usersRoleDto)
         {
             var result = new List<UserDto>();
             foreach (var user in users)

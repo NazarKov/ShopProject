@@ -1,6 +1,6 @@
 ﻿using ShopProject.Model.Domain.Paginator;
 using ShopProject.Model.Domain.Setting;
-using ShopProject.Model.Domain.SignatureKey; 
+using ShopProject.Model.Domain.SignatureKey;
 using ShopProject.Model.Enum; 
 using ShopProject.Services.Integration.Network.WebServerApi.Interface;
 using ShopProject.Services.Modules.Common;
@@ -8,13 +8,13 @@ using ShopProject.Services.Modules.Common.Enum;
 using ShopProject.Services.Modules.Domain.User.Interface;
 using ShopProject.Services.Modules.Mapping.OperaionResult;
 using ShopProject.Services.Modules.Mapping.User;
-using ShopProject.Services.Modules.Mapping.UserRole; 
+using ShopProject.Services.Modules.Mapping.UserRole;
 using ShopProject.Services.Modules.Session.Interface;
 using ShopProject.Services.Modules.Setting.Interface;
 using SigningFileLib;
-using System; 
-using System.IO; 
-using System.Threading.Tasks; 
+using System;
+using System.IO;
+using System.Threading.Tasks;
 using UserModel = ShopProject.Model.Domain.User.User;
 
 namespace ShopProject.Services.Modules.Domain.User
@@ -96,7 +96,7 @@ namespace ShopProject.Services.Modules.Domain.User
             return result;
         }
 
-        public async Task<OperationResult<UserModel>> CreateUser(string login, string email, string name, string password, string pathKey, string passwordKey, ShopProject.Model.Domain.UserRole.UserRole role)
+        public async Task<OperationResult<UserModel>> CreateUser(string login, string email, string name, string password, string pathKey, string passwordKey, Model.Domain.UserRole.UserRole role)
         {
             var result = SetFielUserModel(login, email, name, password, pathKey, passwordKey, role);
 
@@ -132,7 +132,7 @@ namespace ShopProject.Services.Modules.Domain.User
                 Status = ResultStatus.Error,
             };
         }
-        private OperationResult<UserModel> SetFielUserModel(string login, string email, string name, string password, string pathKey, string passwordKey, ShopProject.Model.Domain.UserRole.UserRole role)
+        private OperationResult<UserModel> SetFielUserModel(string login, string email, string name, string password, string pathKey, string passwordKey, Model.Domain.UserRole.UserRole role)
         {
             try
             {
@@ -354,7 +354,7 @@ namespace ShopProject.Services.Modules.Domain.User
             result.ValidationErrors = response.Errors;
             return result;
         }  
-        public ShopProject.Model.Domain.User.User GetUserFromSession()
+        public UserModel GetUserFromSession()
         {
             return _sessionService.User;
         }

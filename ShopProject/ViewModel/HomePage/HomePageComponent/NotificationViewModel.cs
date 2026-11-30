@@ -1,12 +1,12 @@
 ﻿using ShopProject.Infrastructure.Mvvm;
 using ShopProject.Model.Domain.Notification;
-using ShopProject.Model.Enum; 
+using ShopProject.Model.Enum;
 using ShopProject.Services.Infrastructure.Mediator;
 using ShopProject.Services.Infrastructure.Mediator.Interface;
 using ShopProject.Services.Infrastructure.Mediator.Notifications;
-using System; 
+using System;
 using System.Collections.ObjectModel;
-using System.Linq; 
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;

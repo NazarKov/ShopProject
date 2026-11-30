@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ShopProject.Services.Modules.NetworkUrlScanner.Interface
+namespace ShopProject.Services.Modules.NetworkUrlManager.Interface
 {
     internal interface INetworkUrlManagerService
     {

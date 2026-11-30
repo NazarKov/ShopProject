@@ -1,6 +1,6 @@
 ﻿using ShopProject.Model.Domain.GiftCertificate;
 using ShopProject.Model.Enum;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.GiftCertificate; 
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.GiftCertificate;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,7 +11,7 @@ namespace ShopProject.Services.Modules.Mapping.GiftCertificate
 {
     public static class ApiGiftCertificateMappingExtensions
     {
-        public static UpdateGiftCertificateDto ToUpdateGiftCertificateDto(this ShopProject.Model.Domain.GiftCertificate.GiftCertificate item)
+        public static UpdateGiftCertificateDto ToUpdateGiftCertificateDto(this Model.Domain.GiftCertificate.GiftCertificate item)
         {
             return new UpdateGiftCertificateDto()
             {
@@ -22,7 +22,7 @@ namespace ShopProject.Services.Modules.Mapping.GiftCertificate
                 Name = item.Name,
             };
         }
-        public static CreateGiftCertificateDto ToCreateGiftCertificate(this ShopProject.Model.Domain.GiftCertificate.GiftCertificate item)
+        public static CreateGiftCertificateDto ToCreateGiftCertificate(this Model.Domain.GiftCertificate.GiftCertificate item)
         {
             var result = new CreateGiftCertificateDto()
             {
@@ -33,9 +33,9 @@ namespace ShopProject.Services.Modules.Mapping.GiftCertificate
             }; 
             return result;
         }
-        public static ShopProject.Model.Domain.GiftCertificate.GiftCertificate ToGiftCertificate(this GiftCertificateDto item)
+        public static Model.Domain.GiftCertificate.GiftCertificate ToGiftCertificate(this GiftCertificateDto item)
         {
-            return new ShopProject.Model.Domain.GiftCertificate.GiftCertificate()
+            return new Model.Domain.GiftCertificate.GiftCertificate()
             {
                 Code = item.Code,
                 CreateAt = item.CreateAt,
@@ -47,9 +47,9 @@ namespace ShopProject.Services.Modules.Mapping.GiftCertificate
             };
         }
 
-        public static IEnumerable<ShopProject.Model.Domain.GiftCertificate.GiftCertificate> ToGiftCertificate(this IEnumerable<GiftCertificateDto> items)
+        public static IEnumerable<Model.Domain.GiftCertificate.GiftCertificate> ToGiftCertificate(this IEnumerable<GiftCertificateDto> items)
         {
-            var result = new List<ShopProject.Model.Domain.GiftCertificate.GiftCertificate>();
+            var result = new List<Model.Domain.GiftCertificate.GiftCertificate>();
             foreach (var item in items)
             {
                 result.Add(ToGiftCertificate(item));

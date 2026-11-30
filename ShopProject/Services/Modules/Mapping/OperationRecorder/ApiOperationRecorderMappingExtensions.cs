@@ -1,5 +1,4 @@
-﻿using ShopProject.Model.Enum;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.OperationRecorder;
+﻿using ShopProject.Model.Enum; 
 using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.OperationRecorder;
 using ShopProject.Services.Modules.Mapping.TaxObject;
 using System;
@@ -9,7 +8,7 @@ namespace ShopProject.Services.Modules.Mapping.OperationRecorder
 {
     public static class ApiOperationRecorderMappingExtensions
     {
-        public static CreateOperationRecorderDto ToCreateOperationRecorderDto(this ShopProject.Model.Domain.OperationRecorder.OperationRecorder item)
+        public static CreateOperationRecorderDto ToCreateOperationRecorderDto(this Model.Domain.OperationRecorder.OperationRecorder item)
         {
             return new CreateOperationRecorderDto()
             {
@@ -23,7 +22,7 @@ namespace ShopProject.Services.Modules.Mapping.OperationRecorder
                 LoadTaxServer = item.LoadTaxServer,
             };
         }
-        public static UpdateOperationRecorderDto ToUpdateOperationRecorderDto(this ShopProject.Model.Domain.OperationRecorder.OperationRecorder item)
+        public static UpdateOperationRecorderDto ToUpdateOperationRecorderDto(this Model.Domain.OperationRecorder.OperationRecorder item)
         {
             return new UpdateOperationRecorderDto()
             {
@@ -38,7 +37,7 @@ namespace ShopProject.Services.Modules.Mapping.OperationRecorder
                 ID = item.ID.ToString(), 
             };
         }
-        public static OperationRecorderDto ToOperationRecorderDto(this ShopProject.Model.Domain.OperationRecorder.OperationRecorder item)
+        public static OperationRecorderDto ToOperationRecorderDto(this Model.Domain.OperationRecorder.OperationRecorder item)
         {
             return new OperationRecorderDto()
             {
@@ -54,9 +53,9 @@ namespace ShopProject.Services.Modules.Mapping.OperationRecorder
             };
         }
 
-        public static ShopProject.Model.Domain.OperationRecorder.OperationRecorder ToOperationRecorder(this OperationRecorderDto item) 
+        public static Model.Domain.OperationRecorder.OperationRecorder ToOperationRecorder(this OperationRecorderDto item) 
         {
-            var result = new ShopProject.Model.Domain.OperationRecorder.OperationRecorder()
+            var result = new Model.Domain.OperationRecorder.OperationRecorder()
             {
                 ID = Guid.Parse(item.ID),
                 Status = item.Status,
@@ -74,16 +73,16 @@ namespace ShopProject.Services.Modules.Mapping.OperationRecorder
             }
             return result;
         }
-        public static IEnumerable<ShopProject.Model.Domain.OperationRecorder.OperationRecorder> ToOperationRecorder(this IEnumerable<OperationRecorderDto> items)
+        public static IEnumerable<Model.Domain.OperationRecorder.OperationRecorder> ToOperationRecorder(this IEnumerable<OperationRecorderDto> items)
         {
-            var result = new List<ShopProject.Model.Domain.OperationRecorder.OperationRecorder>();
+            var result = new List<Model.Domain.OperationRecorder.OperationRecorder>();
             foreach (var item in items)
             {
                 result.Add(ToOperationRecorder(item));
             }
             return result;
         }
-        public static List<CreateOperationRecorderDto> ToCreateOperationRecorderDto(this IEnumerable<ShopProject.Model.Domain.OperationRecorder.OperationRecorder> items)
+        public static List<CreateOperationRecorderDto> ToCreateOperationRecorderDto(this IEnumerable<Model.Domain.OperationRecorder.OperationRecorder> items)
         {
             var result = new List<CreateOperationRecorderDto>();
             foreach (var item in items)
@@ -92,7 +91,7 @@ namespace ShopProject.Services.Modules.Mapping.OperationRecorder
             }
             return result;
         }
-        public static List<OperationRecorderDto> ToOperationRecorderDto(this IEnumerable<ShopProject.Model.Domain.OperationRecorder.OperationRecorder> items)
+        public static List<OperationRecorderDto> ToOperationRecorderDto(this IEnumerable<Model.Domain.OperationRecorder.OperationRecorder> items)
         {
             var result = new List<OperationRecorderDto>();
             foreach (var item in items)

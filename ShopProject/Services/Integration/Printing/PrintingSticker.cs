@@ -1,12 +1,7 @@
-﻿
-using ShopProject.Helpers;
-using ShopProject.Model.Domain.Setting;
-using ShopProject.Services.Integration.Printing;
+﻿using ShopProject.Model.Domain.Setting;
 using ShopProject.Services.Integration.Printing.Interface;
-using ShopProject.Services.Modules.Setting;
 using ShopProject.Services.Modules.Setting.Interface;
 using System;
-using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows;
@@ -16,7 +11,7 @@ using ZXing;
 using ZXing.Common;
 using Image = System.Windows.Controls.Image;
 
-namespace ShopProject.Services.Integration.PrintingService
+namespace ShopProject.Services.Integration.Printing
 {
     internal class PrintingSticker : IPrintingStikerService
     { 

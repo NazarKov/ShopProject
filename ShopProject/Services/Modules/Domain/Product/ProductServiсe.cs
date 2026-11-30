@@ -1,30 +1,29 @@
 ﻿using ShopProject.Model.Domain.Paginator;
 using ShopProject.Model.Domain.Product;
 using ShopProject.Model.Domain.Setting;
-using ShopProject.Model.Enum;  
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.Product; 
-using ShopProject.Services.Integration.Network.WebServerApi.Interface;
-using ShopProject.Services.Modules.Common;
-using ShopProject.Services.Modules.Common.Enum;
-using ShopProject.Services.Modules.Domain.Product.Interface;
-using ShopProject.Services.Modules.Domain.ProductCodeUKTZED.Interface; 
-using ShopProject.Services.Modules.Domain.ProductUnit.Interface;
-using ShopProject.Services.Modules.Mapping.OperaionResult;
-using ShopProject.Services.Modules.Mapping.Product; 
-using ShopProject.Services.Modules.Session.Interface;
-using ShopProject.Services.Modules.Setting.Interface; 
+using ShopProject.Model.Enum;
+using ShopProject.Model.UI.Product; 
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq; 
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using System.Windows;
 using ProductModel = ShopProject.Model.Domain.Product.Product;
+using ShopProject.Services.Integration.Network.WebServerApi.Interface;
+using ShopProject.Services.Modules.Common.Enum;
+using ShopProject.Services.Modules.Common;
+using ShopProject.Services.Modules.Domain.Product.Interface;
+using ShopProject.Services.Modules.Domain.ProductCodeUKTZED.Interface;
+using ShopProject.Services.Modules.Domain.ProductUnit.Interface;
+using ShopProject.Services.Modules.Mapping.OperaionResult;
+using ShopProject.Services.Modules.Mapping.Product;
+using ShopProject.Services.Modules.Session.Interface;
+using ShopProject.Services.Modules.Setting.Interface;
 
 namespace ShopProject.Services.Modules.Domain.Product
 {
-    internal class ProductServiсe :IProductServiсe
+    internal class ProductServiсe : IProductServiсe
     { 
         private readonly StorageSetting _setting;
         private IMainWebServerService _webServerService;
@@ -205,18 +204,21 @@ namespace ShopProject.Services.Modules.Domain.Product
 
         public async Task<OperationResult<bool>> UpdateParameter(string parameter , object value, ProductModel item)
         {
-            var result = new OperationResult<bool>();
-            var response = await _webServerService.DataBase.ProductController.UpdateParameter(parameter, value, item.ToUpdateProductDto());
+            var result = ValidataionUpdateStatus(parameter, value, item);
+            if (result.IsSuccess)
+            {
+                var response = await _webServerService.DataBase.ProductController.UpdateParameter(parameter, value, item.ToUpdateProductDto());
 
-            result.Source = Enum.Parse<ErrorSource>(response.Source.ToString());
-            result.Status = Enum.Parse<ResultStatus>(response.Status.ToString());
-            result.ErrorMessage = response.Error;
-            result.ErrorType = Enum.Parse<ErrorType>(response.ErrorType.ToString());
-            result.ValidationErrors = response.Errors; 
+                result.Source = Enum.Parse<ErrorSource>(response.Source.ToString());
+                result.Status = Enum.Parse<ResultStatus>(response.Status.ToString());
+                result.ErrorMessage = response.Error;
+                result.ErrorType = Enum.Parse<ErrorType>(response.ErrorType.ToString());
+                result.ValidationErrors = response.Errors;
+            } 
             return result;
         }
 
-        public async Task<OperationResult<bool>> UpdateRange(List<ProductModel> items)
+        public async Task<OperationResult<bool>> UpdateRange(IEnumerable<ProductModel> items)
         {
             var result = new OperationResult<bool>();
               
@@ -229,6 +231,56 @@ namespace ShopProject.Services.Modules.Domain.Product
             result.ValidationErrors = response.Errors;
             return result;
         } 
+        public async Task<OperationResult<bool>> UpdateParameterRange(string parameter, object value, IEnumerable<ProductModel> items)
+        {
+            var result = new OperationResult<bool>();
+            var resultValidation = ValidataionUpdateStatusRange(parameter, value, items.ToList());
+            if (resultValidation.IsSuccess)
+            {
+                if (resultValidation.Data != null)
+                {
+                    var response = await _webServerService.DataBase.ProductController.UpdateParameterRange(parameter, value, resultValidation.Data.ToUpdateProductDto());
+
+                    result.Source = Enum.Parse<ErrorSource>(response.Source.ToString());
+                    result.Status = Enum.Parse<ResultStatus>(response.Status.ToString());
+                    result.ErrorMessage = response.Error;
+                    result.ErrorType = Enum.Parse<ErrorType>(response.ErrorType.ToString());
+                    result.ValidationErrors = response.Errors;
+                } 
+            } 
+            return result;
+        } 
+        private OperationResult<bool> ValidataionUpdateStatus(string parameter, object value, ProductModel item)
+        {
+            if(parameter != "Status")
+            {
+                return OperationResult<bool>.Success(true);
+            }
+            else
+            {
+                if(item.Status == (TypeStatusProduct)value)
+                {
+                    return OperationResult<bool>.Fail("Товар вже має статус: " + ProductStatusModel.GetProductStatus((TypeStatusProduct)value));
+                }
+                else
+                {
+                    return OperationResult<bool>.Success(true);
+                }
+            }
+        }
+        private OperationResult<IEnumerable<ProductModel>> ValidataionUpdateStatusRange(string parameter, object value, List<ProductModel> items)
+        {
+            if (parameter != "Status")
+                return OperationResult<IEnumerable<ProductModel>>.Success(items);
+
+            if (value is not TypeStatusProduct status)
+                return OperationResult<IEnumerable<ProductModel>>.Success(items);
+
+            var filteredItems = items.Where(item => item.Status != status).ToList();
+
+            return OperationResult<IEnumerable<ProductModel>>.Success(filteredItems);
+        }
+
         public OperationResult<IEnumerable<ProductModel>> ChangeParameterList(string parameter, object value, IEnumerable<ProductModel> items)
         {
             var result = new OperationResult<IEnumerable<ProductModel>>();
@@ -444,7 +496,7 @@ namespace ShopProject.Services.Modules.Domain.Product
         public List<ProductModel> ContertIListToList(IList list)
         { 
             var products = new List<ProductModel>();
-            foreach (ShopProject.Model.UI.Product.ProductModel item in list)
+            foreach (Model.UI.Product.ProductModel item in list)
             {
                 products.Add(item.ToProduct());
             }

@@ -1,5 +1,5 @@
-﻿using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.SignatureKey;
-using ShopProject.Services.Integration.Network.WebServerApi.Common; 
+﻿using ShopProject.Services.Integration.Network.WebServerApi.Common;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.SignatureKey;
 using System;
 using System.Collections.Generic;
 using System.Linq;

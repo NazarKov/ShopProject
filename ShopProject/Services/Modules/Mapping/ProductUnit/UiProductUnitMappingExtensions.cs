@@ -10,7 +10,7 @@ namespace ShopProject.Services.Modules.Mapping.ProductUnit
 {
     public static class UiProductUnitMappingExtensions
     {
-        public static ProductUnitModel ToProductUnitModel (this ShopProject.Model.Domain.ProductUnit.ProductUnit item)
+        public static ProductUnitModel ToProductUnitModel (this Model.Domain.ProductUnit.ProductUnit item)
         {
             return new ProductUnitModel()
             {
@@ -22,7 +22,7 @@ namespace ShopProject.Services.Modules.Mapping.ProductUnit
             };
         }
 
-        public static IEnumerable<ProductUnitModel> ToProductUnitModel(this IEnumerable<ShopProject.Model.Domain.ProductUnit.ProductUnit> items)
+        public static IEnumerable<ProductUnitModel> ToProductUnitModel(this IEnumerable<Model.Domain.ProductUnit.ProductUnit> items)
         {
             var reslut = new List<ProductUnitModel>();
             foreach (var item in items)
@@ -31,9 +31,9 @@ namespace ShopProject.Services.Modules.Mapping.ProductUnit
             }
             return reslut;
         }
-        public static ShopProject.Model.Domain.ProductUnit.ProductUnit ToProductUnit(this ProductUnitModel item) 
+        public static Model.Domain.ProductUnit.ProductUnit ToProductUnit(this ProductUnitModel item) 
         {
-            return new ShopProject.Model.Domain.ProductUnit.ProductUnit()
+            return new Model.Domain.ProductUnit.ProductUnit()
             {
                 ID = item.ID,
                 NameUnit = item.NameUnit,

@@ -1,11 +1,6 @@
 ﻿using ShopProject.Infrastructure.Mvvm;
 using ShopProject.Infrastructure.Mvvm.Interface;
 using ShopProject.Model.Navigation;
-using ShopProject.Services.Infrastructure.ControlWindow.Interface;
-using ShopProject.Services.Infrastructure.Mediator;
-using ShopProject.Services.Modules.Control.Interface;
-using ShopProject.Services.Modules.Main.Interface;
-using ShopProject.Services.Modules.Session.Interface;
 using ShopProject.View.AdminPage.Dashboard;
 using ShopProject.View.AdminPage.PointOfSale;
 using ShopProject.View.AdminPage.Storage;
@@ -13,6 +8,7 @@ using ShopProject.View.AdminPage.Storage.Tools;
 using ShopProject.View.AdminPage.UserManagement;
 using ShopProject.View.Common.Authorization;
 using ShopProject.View.Common.Main.MainComponent.DeviceStatus;
+using ShopProject.View.Common.Main.MainComponent.Loading;
 using ShopProject.View.Common.Main.MainComponent.LostConnection;
 using ShopProject.View.Common.Setting;
 using ShopProject.View.Common.Start;
@@ -43,6 +39,11 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using ShopProject.Services.Infrastructure.ControlWindow.Interface;
+using ShopProject.Services.Infrastructure.Mediator;
+using ShopProject.Services.Modules.Control.Interface;
+using ShopProject.Services.Modules.Main.Interface;
+using ShopProject.Services.Modules.Session.Interface;
 
 namespace ShopProject.ViewModel.Common.Main
 {
@@ -283,7 +284,7 @@ namespace ShopProject.ViewModel.Common.Main
             MediatorService.AddNavigation(NavigationButton.RedirectServerSelectionPage, () => { Page = App.Container.GetViewWithViewModel<ServerSelectionView, ServerSelectionViewModel>(); });
             MediatorService.AddNavigation(NavigationButton.RedirectStartPage, () => { Page = App.Container.GetViewWithViewModel<StartView, StartViewModel>(); });
             MediatorService.AddNavigation(NavigationButton.RedirectToRegisterWindwoServicePage, () => { Page = App.Container.GetViewWithViewModel<RegisterWindowsServiceView, RegisterWindowsServiceViewModel>(); });
-            MediatorService.AddNavigation(NavigationButton.ExitApp, ExitApp);
+            MediatorService.AddNavigation(NavigationButton.ExitApp, ExitApp); 
         } 
 
         private async Task SetFieldWindow()

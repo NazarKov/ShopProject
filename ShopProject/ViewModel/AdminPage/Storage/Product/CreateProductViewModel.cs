@@ -6,10 +6,15 @@ using ShopProject.Model.Navigation;
 using ShopProject.Model.UI.Discount;
 using ShopProject.Model.UI.Product;
 using ShopProject.Model.UI.ProductCodeUKTZED;
-using ShopProject.Model.UI.ProductUnit;
-using ShopProject.Services.Infrastructure.Mediator;
+using ShopProject.Model.UI.ProductUnit; 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
 using ShopProject.Services.Infrastructure.Mediator.Notifications;
-using ShopProject.Services.Modules.Common;
+using ShopProject.Services.Infrastructure.Mediator;
 using ShopProject.Services.Modules.Common.Interface;
 using ShopProject.Services.Modules.Domain.Product.Interface;
 using ShopProject.Services.Modules.Domain.ProductCodeUKTZED.Interface;
@@ -17,12 +22,6 @@ using ShopProject.Services.Modules.Domain.ProductUnit.Interface;
 using ShopProject.Services.Modules.Mapping.Product;
 using ShopProject.Services.Modules.Mapping.ProductCodeUKTZED;
 using ShopProject.Services.Modules.Mapping.ProductUnit;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Input;
 
 namespace ShopProject.ViewModel.AdminPage.Storage.Product
 {

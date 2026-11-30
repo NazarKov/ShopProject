@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace ShopProject.View.Common.Setting
+namespace ShopProject.View.Common.Setting.Printing
 {
     /// <summary>
     /// Interaction logic for SettingPrintingCheckView.xaml

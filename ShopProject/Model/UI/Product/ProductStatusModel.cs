@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ShopProject.Model.Enum;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -29,6 +30,10 @@ namespace ShopProject.Model.UI.Product
                 "Статус (Архівовані)",
                 "Статус (Потрібно редагувати)",
             };
+        }
+        public static string GetProductStatus(TypeStatusProduct status)
+        { 
+            return GetProductStatus().ElementAt(System.Enum.GetValues<TypeStatusProduct>().ToList().IndexOf(status));
         }
     }
 }

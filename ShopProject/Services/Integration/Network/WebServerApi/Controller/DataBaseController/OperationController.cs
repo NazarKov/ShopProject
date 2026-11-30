@@ -1,8 +1,8 @@
-﻿using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.Operation;
-using ShopProject.Services.Integration.Network.WebServerApi.Common; 
+﻿using ShopProject.Services.Integration.Network.WebServerApi.Common;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.Operation;
 using System.Net.Http;
 using System.Text;
-using System.Text.Json; 
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace ShopProject.Services.Integration.Network.WebServerApi.Controller.DataBaseController

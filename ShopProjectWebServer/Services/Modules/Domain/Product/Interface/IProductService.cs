@@ -9,6 +9,7 @@ namespace ShopProjectWebServer.Services.Modules.Domain.Product.Interface
         public Task<OperationResult<bool>> AddRangeAsync(IEnumerable<Models.Domain.Product.Product> product);
         public Task<OperationResult<bool>> UpdateAsync(Models.Domain.Product.Product product);
         public Task<OperationResult<bool>> UpdateParameterAsync(string parameter, string value, Models.Domain.Product.Product product);
+        public Task<OperationResult<bool>> UpdateParameterRangeAsync(string parameter, string value, IEnumerable<Models.Domain.Product.Product> products);
         public Task<OperationResult<bool>> UpdateRangeAsync(IEnumerable<Models.Domain.Product.Product> product);
         public OperationResult<Models.Domain.Paginator.Paginator<Models.Domain.Product.Product, int>> GetPageColumn(Models.Domain.Paginator.Paginator<Models.Domain.Product.Product, int> paginator);
         public OperationResult<Models.Domain.Paginator.Paginator<Models.Domain.Product.Product, int>> GetByNamePageColumn(string name, Models.Domain.Paginator.Paginator<Models.Domain.Product.Product, int> paginator);

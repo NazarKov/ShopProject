@@ -1,10 +1,10 @@
 ﻿using ShopProject.Infrastructure.Mvvm;
 using ShopProject.Infrastructure.Mvvm.Interface;
-using ShopProject.Services.Infrastructure.Mediator; 
+using ShopProject.Services.Infrastructure.Mediator;
 using ShopProject.Services.Modules.Main.MainComponent.DeviceStatus.Interface;
 using System;
 using System.Threading;
-using System.Threading.Tasks; 
+using System.Threading.Tasks;
 using System.Windows.Threading;
 
 namespace ShopProject.ViewModel.Common.Main.MainComponent.DeviceStatus

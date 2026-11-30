@@ -1,8 +1,8 @@
 ﻿using ShopProject.Services.Integration.Network.WebServerApi.Common;
 using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.BootStrap;
 using System;
-using System.Net.Http; 
-using System.Threading.Tasks; 
+using System.Net.Http;
+using System.Threading.Tasks;
 
 namespace ShopProject.Services.Integration.Network.WebServerApi.Controller.DataBaseController
 {

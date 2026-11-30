@@ -1,6 +1,6 @@
-﻿using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.OperationRecorder;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.WorkingShift;
+﻿using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.OperationRecorder;
 using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.TaxObject;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.WorkingShift;
 using System;
 using System.Text.Json.Serialization;
 

@@ -1,12 +1,12 @@
 ﻿using ShopProject.Model.Domain.WorkingShift;
 using ShopProject.Model.UI.WorkingShift;
-using ShopProject.Services.Modules.Mapping.OperationRecorder;
-using ShopProject.Services.Modules.Mapping.TaxObject;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ShopProject.Services.Modules.Mapping.OperationRecorder;
+using ShopProject.Services.Modules.Mapping.TaxObject;
 
 namespace ShopProject.Services.Modules.Mapping.WorkingShift
 {
@@ -31,7 +31,7 @@ namespace ShopProject.Services.Modules.Mapping.WorkingShift
             result.OpenShiftTime = item.OpenShiftTime; 
             return result;
         }
-        public static WorkingShiftModel ToWorkingShiftModel(this ShopProject.Model.Domain.WorkingShift.WorkingShift item)
+        public static WorkingShiftModel ToWorkingShiftModel(this Model.Domain.WorkingShift.WorkingShift item)
         {
             return new WorkingShiftModel()
             {

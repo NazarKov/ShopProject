@@ -1,5 +1,5 @@
 ﻿using ShopProject.Model.Domain.Discount;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.Discount;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.Discount;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +10,7 @@ namespace ShopProject.Services.Modules.Mapping.Discount
 {
     public static class ApiDisocuntMappingExtensions
     {
-        public static CreateDiscountDto ToCreateDicount(this ShopProject.Model.Domain.Discount.Discount item)
+        public static CreateDiscountDto ToCreateDicount(this Model.Domain.Discount.Discount item)
         {
             return new CreateDiscountDto()
             {
@@ -23,9 +23,9 @@ namespace ShopProject.Services.Modules.Mapping.Discount
                 InterimAmount = item.InterimAmount,
             };
         }
-        public static ShopProject.Model.Domain.Discount.Discount ToDicount(this DiscountDto item)
+        public static Model.Domain.Discount.Discount ToDicount(this DiscountDto item)
         {
-            return new ShopProject.Model.Domain.Discount.Discount()
+            return new Model.Domain.Discount.Discount()
             {
                 CreateAt = item.CreateAt,
                 Rebate = item.Discount,

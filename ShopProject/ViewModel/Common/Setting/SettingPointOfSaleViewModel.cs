@@ -1,10 +1,10 @@
-﻿using ShopProject.Controls.MessegeBox.Enum; 
+﻿using ShopProject.Controls.MessegeBox.Enum;
 using ShopProject.Infrastructure.Mvvm;
 using ShopProject.Infrastructure.Mvvm.Interface;
-using ShopProject.Model.Domain.Setting; 
+using ShopProject.Model.Domain.Setting;
 using ShopProject.Services.Modules.Control.Interface;
-using ShopProject.Services.Modules.Setting.Interface; 
-using System.Threading.Tasks; 
+using ShopProject.Services.Modules.Setting.Interface;
+using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace ShopProject.ViewModel.Common.Setting

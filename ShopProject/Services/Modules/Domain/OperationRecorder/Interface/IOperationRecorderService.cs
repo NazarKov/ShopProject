@@ -1,5 +1,5 @@
-﻿using ShopProject.Model.Domain.Paginator; 
-using ShopProject.Model.Enum; 
+﻿using ShopProject.Model.Domain.Paginator;
+using ShopProject.Model.Enum;
 using ShopProject.Services.Modules.Common;
 using System.Collections.Generic;
 using System.Threading.Tasks;

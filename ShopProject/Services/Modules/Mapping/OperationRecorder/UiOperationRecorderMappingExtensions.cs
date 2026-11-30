@@ -1,18 +1,18 @@
 ﻿using ShopProject.Model.UI.OperationRecorder;
-using ShopProject.Services.Modules.Mapping.TaxObject;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ShopProject.Services.Modules.Mapping.TaxObject;
 
 namespace ShopProject.Services.Modules.Mapping.OperationRecorder
 {
     internal static class UiOperationRecorderMappingExtensions
     {
-        public static ShopProject.Model.Domain.OperationRecorder.OperationRecorder ToOperationRecorder(this OperationRecorderModel item)
+        public static Model.Domain.OperationRecorder.OperationRecorder ToOperationRecorder(this OperationRecorderModel item)
         {
-            var result = new ShopProject.Model.Domain.OperationRecorder.OperationRecorder()
+            var result = new Model.Domain.OperationRecorder.OperationRecorder()
             {
                 Status = item.Status,
                 TypeStatus = item.TypeStatus,
@@ -31,7 +31,7 @@ namespace ShopProject.Services.Modules.Mapping.OperationRecorder
             return result;
         }
 
-        public static OperationRecorderModel ToOperationRecorderModel(this ShopProject.Model.Domain.OperationRecorder.OperationRecorder item)
+        public static OperationRecorderModel ToOperationRecorderModel(this Model.Domain.OperationRecorder.OperationRecorder item)
         {
             var result = new OperationRecorderModel()
             {
@@ -51,7 +51,7 @@ namespace ShopProject.Services.Modules.Mapping.OperationRecorder
             }
             return result;
         }
-        public static IEnumerable<OperationRecorderModel> ToOperationRecorderModel(this IEnumerable<ShopProject.Model.Domain.OperationRecorder.OperationRecorder> items)
+        public static IEnumerable<OperationRecorderModel> ToOperationRecorderModel(this IEnumerable<Model.Domain.OperationRecorder.OperationRecorder> items)
         {
             var result = new List<OperationRecorderModel> { };
             foreach (var item in items)
@@ -60,9 +60,9 @@ namespace ShopProject.Services.Modules.Mapping.OperationRecorder
             }
             return result;
         }
-        public static IEnumerable<ShopProject.Model.Domain.OperationRecorder.OperationRecorder> ToOperationRecorder(this IEnumerable<OperationRecorderModel> items)
+        public static IEnumerable<Model.Domain.OperationRecorder.OperationRecorder> ToOperationRecorder(this IEnumerable<OperationRecorderModel> items)
         {
-            var result = new List<ShopProject.Model.Domain.OperationRecorder.OperationRecorder> { };
+            var result = new List<Model.Domain.OperationRecorder.OperationRecorder> { };
             foreach (var item in items)
             {
                 result.Add(ToOperationRecorder(item));
@@ -70,16 +70,16 @@ namespace ShopProject.Services.Modules.Mapping.OperationRecorder
             return result;
         }
 
-        public static IEnumerable<ShopProject.Model.Domain.OperationRecorder.OperationRecorder> ToOperationRecorderModel(this IEnumerable<OperationRecorderSelectItemModel> items)
+        public static IEnumerable<Model.Domain.OperationRecorder.OperationRecorder> ToOperationRecorderModel(this IEnumerable<OperationRecorderSelectItemModel> items)
         {
-            var result = new List<ShopProject.Model.Domain.OperationRecorder.OperationRecorder>();
+            var result = new List<Model.Domain.OperationRecorder.OperationRecorder>();
             foreach (var item in items)
             {
                 result.Add(item.OperationRecorder.ToOperationRecorder());
             }
             return result;
         }
-        public static IEnumerable<OperationRecorderSelectItemModel> ToOperationRecorderSelectItemModel(this IEnumerable<ShopProject.Model.Domain.OperationRecorder.OperationRecorder> items)
+        public static IEnumerable<OperationRecorderSelectItemModel> ToOperationRecorderSelectItemModel(this IEnumerable<Model.Domain.OperationRecorder.OperationRecorder> items)
         {
             var result = new List<OperationRecorderSelectItemModel>();
             foreach (var item in items)

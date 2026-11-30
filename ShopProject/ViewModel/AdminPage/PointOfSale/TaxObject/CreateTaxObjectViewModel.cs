@@ -2,17 +2,16 @@
 using ShopProject.Infrastructure.Mvvm.Interface;
 using ShopProject.Model.Domain.Notification;
 using ShopProject.Model.Navigation;
-using ShopProject.Model.UI.TaxObject;
-using ShopProject.Services.Infrastructure.Mediator;
-using ShopProject.Services.Infrastructure.Mediator.Notifications;
-using ShopProject.Services.Modules.Common;
-using ShopProject.Services.Modules.Common.Interface;
-using ShopProject.Services.Modules.Domain.PoinOfSale.TaxObject.Interface;
-using ShopProject.Services.Modules.Mapping.TaxObject;
+using ShopProject.Model.UI.TaxObject; 
 using System;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using ShopProject.Services.Infrastructure.Mediator.Notifications;
+using ShopProject.Services.Infrastructure.Mediator;
+using ShopProject.Services.Modules.Common.Interface;
+using ShopProject.Services.Modules.Domain.PoinOfSale.TaxObject.Interface;
+using ShopProject.Services.Modules.Mapping.TaxObject;
 
 namespace ShopProject.ViewModel.AdminPage.PointOfSale.TaxObject
 {

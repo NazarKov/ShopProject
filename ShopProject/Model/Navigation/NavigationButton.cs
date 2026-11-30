@@ -27,6 +27,8 @@ namespace ShopProject.Model.Navigation
         RedirectServerSelectionPage,
         RedirectStartPage,
         RedirectToRegisterWindwoServicePage,
+        RedirectToSettingStickerPage,
+        ExitSettingStickerPage,
         ExitApp, 
     }
 }

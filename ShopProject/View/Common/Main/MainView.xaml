@@ -6,11 +6,13 @@
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         xmlns:local="clr-namespace:ShopProject.View.Common.Main"
         xmlns:contextMenuHelper="clr-namespace:ShopProject.Helpers"
-        mc:Ignorable="d"   
-        WindowState="Maximized" 
+        mc:Ignorable="d" 
+        WindowState="Maximized"
+        MaxHeight="{x:Static SystemParameters.MaximizedPrimaryScreenHeight}"
+        MaxWidth="{x:Static SystemParameters.MaximizedPrimaryScreenWidth}"
         WindowStartupLocation="CenterScreen"
         
-        Title="Project Shop" Height="550" Width="800" Icon="/Resource/Images/shop.png" WindowStyle="None">
+        Title="Project Shop" Height="Auto" Width="800" Icon="/Resource/Images/shop.png" WindowStyle="None">
     <WindowChrome.WindowChrome>
         <shell:WindowChrome
                CaptionHeight="20"

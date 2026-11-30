@@ -301,7 +301,7 @@
                             CommandParameter="{Binding Path=PlacementTarget.SelectedItems,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}"
                             Command="{Binding UpdateProductCommand}" />
                         <Separator></Separator>
-                        <MenuItem Header="Перенести в архів"
+                        <MenuItem Header="Зняти з продаж"
                                   Style="{StaticResource ModernMenuItemStyle}"
                                   CommandParameter="{Binding Path=PlacementTarget.SelectedItems,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ContextMenu}}}"
                                   Command="{Binding AddProductArhiveCommand}" />

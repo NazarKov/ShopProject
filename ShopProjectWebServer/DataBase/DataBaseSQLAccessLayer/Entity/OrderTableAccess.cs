@@ -25,7 +25,28 @@ namespace ShopProjectWebServer.DataBase.DataBaseSQLAccessLayer.Entity
 
             foreach (var item in items)
             {
-                item.Product = _contextDataBase.Products.Find(item.Product.ID);
+                if (item.Product != null)
+                {
+                    item.Product = _contextDataBase.Products.Find(item.Product.ID);
+                    if (item.Product != null)
+                    {
+                        if (item.Product.Count > 0)
+                        {
+                            item.Product.Count -= item.Count;
+                        }
+
+                        if(item.Product.Count < 0)
+                        {
+                            item.Product.Count = 0;
+                        }
+
+                        if (item.Product.Count == 0)
+                        {
+                            item.Product.Status = TypeStatusProduct.OutStock;
+                            item.Product.OutStockAt = DateTime.Now;
+                        }
+                    } 
+                } 
                 item.Operation = _contextDataBase.Operations.Find(item.Operation.ID);
             }
             _contextDataBase.Orders.AddRange(items);

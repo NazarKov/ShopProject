@@ -1,5 +1,5 @@
 ﻿using ShopProject.Model.Enum;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.ProductCodeUKTZED;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.ProductCodeUKTZED;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +10,7 @@ namespace ShopProject.Services.Modules.Mapping.ProductCodeUKTZED
 {
     public static class ApiProductCodeUKTZEDMappingExtensions
     {
-        public static CreateProductUKTZEDDto ToProductCodeUKTZED(this ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED item)
+        public static CreateProductUKTZEDDto ToProductCodeUKTZED(this Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED item)
         {
             return new CreateProductUKTZEDDto()
             {
@@ -19,9 +19,9 @@ namespace ShopProject.Services.Modules.Mapping.ProductCodeUKTZED
                 NameCode = item.NameCode,
             };
         }
-        public static ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED ToProductCodeUKTZED(this ProductCodeUKTZEDDto item)
+        public static Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED ToProductCodeUKTZED(this ProductCodeUKTZEDDto item)
         {
-            return new ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED()
+            return new Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED()
             {
                 ID = item.ID,
                 Code = item.Code,
@@ -30,16 +30,16 @@ namespace ShopProject.Services.Modules.Mapping.ProductCodeUKTZED
             };
         }
 
-        public static IEnumerable<ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED> ToProductCodeUKTZED(this  IEnumerable<ProductCodeUKTZEDDto> items)
+        public static IEnumerable<Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED> ToProductCodeUKTZED(this  IEnumerable<ProductCodeUKTZEDDto> items)
         {
-            var result = new List<ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED>();
+            var result = new List<Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED>();
             foreach (var item in items) 
             {
                 result.Add(ToProductCodeUKTZED(item));
             }
             return result;
         }
-        public static UpdateProductCodeUKTZEDDto ToUpdateProductCodeUKTZEDDto(this ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED item)
+        public static UpdateProductCodeUKTZEDDto ToUpdateProductCodeUKTZEDDto(this Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED item)
         {
             return new UpdateProductCodeUKTZEDDto()
             {
@@ -49,7 +49,7 @@ namespace ShopProject.Services.Modules.Mapping.ProductCodeUKTZED
                 NameCode = item.NameCode,
             };
         }
-        public static CreateProductUKTZEDDto ToCreateProductCodeUKTZEDDto(this ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED item)
+        public static CreateProductUKTZEDDto ToCreateProductCodeUKTZEDDto(this Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED item)
         {
             return new CreateProductUKTZEDDto()
             { 

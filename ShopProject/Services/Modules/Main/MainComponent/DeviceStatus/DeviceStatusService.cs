@@ -1,6 +1,6 @@
 ﻿using ShopProject.Services.Infrastructure.Monitoring.WebServerStatus.Interface;
-using ShopProject.Services.Modules.Main.MainComponent.DeviceStatus.Interface; 
-using System.Threading.Tasks; 
+using ShopProject.Services.Modules.Main.MainComponent.DeviceStatus.Interface;
+using System.Threading.Tasks;
 using DeviseStatusModel = ShopProject.Model.Domain.Monitoring.DeviceStatus;
 
 namespace ShopProject.Services.Modules.Main.MainComponent.DeviceStatus

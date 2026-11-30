@@ -1,7 +1,7 @@
 ﻿using ShopProject.Model.Domain.Order;
 using ShopProject.Services.Integration.Network.WebServerApi.Common;
-using ShopProject.Services.Modules.Mapping.Order;  
-using System.Collections.Generic; 
+using ShopProject.Services.Modules.Mapping.Order;
+using System.Collections.Generic;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;

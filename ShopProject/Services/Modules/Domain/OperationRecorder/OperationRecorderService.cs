@@ -1,18 +1,18 @@
-﻿using ShopProject.Model.Domain.Paginator; 
-using ShopProject.Model.Enum;  
+﻿using ShopProject.Model.Domain.Paginator;
+using ShopProject.Model.Enum; 
 using ShopProject.Services.Integration.Network.ElectronicTaxAccountPublicApi;
 using ShopProject.Services.Integration.Network.ElectronicTaxAccountPublicApi.Model;
 using ShopProject.Services.Integration.Network.WebServerApi.Interface;
 using ShopProject.Services.Modules.Common;
 using ShopProject.Services.Modules.Common.Enum;
 using ShopProject.Services.Modules.Domain.OperationRecorder.Interface;
-using ShopProject.Services.Modules.Mapping.OperationRecorder; 
+using ShopProject.Services.Modules.Mapping.OperationRecorder;
 using ShopProject.Services.Modules.Session.Interface;
 using ShopProject.Services.Modules.Setting.Interface;
 using SigningFileLib;
 using System;
 using System.Collections.Generic;
-using System.Linq; 
+using System.Linq;
 using System.Threading.Tasks;
 using OperationRecorderModel = ShopProject.Model.Domain.OperationRecorder.OperationRecorder;
 

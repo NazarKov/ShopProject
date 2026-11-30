@@ -2,10 +2,6 @@
 using ShopProject.Services.Integration.Directory.Interface;
 using ShopProject.Services.Integration.File.BaseFile.Interface;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ShopProject.Services.Infrastructure.Logging
 {

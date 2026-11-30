@@ -40,8 +40,7 @@ namespace ShopProject.Controls.Paginator
             _paginatorButtonQuarter = new PaginatorButton();
             _paginatorButtonFifth = new PaginatorButton();
             _paginatorButtonSixth = new PaginatorButton();
-            ReloadButton = false;
-            IsUseSelectIndextButton = false;
+            ReloadButton = false; 
             SelectIndexButton = 0;
 
             _callback = new Func<int, Task>(async (int i) => { });
@@ -54,23 +53,16 @@ namespace ShopProject.Controls.Paginator
             get { return _countButton; }
             set {
                 if (ReloadButton || _countButton != value )
-                { 
-                    if (!IsUseSelectIndextButton)
-                    {
-                        SetPagginatorButton(value,true);
-                        ReloadButton = false; 
-                    }
-                    else
-                    { 
-                        IsUseSelectIndextButton = false;
-                    }
+                {
+
+                    SetPagginatorButton(value, true);
+                    ReloadButton = false;
                 } 
 
                 _countButton = value; OnPropertyChanged(nameof(CountButton));
             }
         }
-        public bool ReloadButton;
-        public bool IsUseSelectIndextButton;
+        public bool ReloadButton; 
 
         private Func<int, Task> _callback;
         public Func<int,Task> Callback 

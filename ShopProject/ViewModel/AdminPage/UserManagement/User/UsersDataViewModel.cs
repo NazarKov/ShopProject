@@ -5,11 +5,6 @@ using ShopProject.Infrastructure.Mvvm.Interface;
 using ShopProject.Model.Enum;
 using ShopProject.Model.Navigation;
 using ShopProject.Model.UI.User;
-using ShopProject.Services.Infrastructure.Mediator;
-using ShopProject.Services.Modules.Common.Interface;
-using ShopProject.Services.Modules.Control.Interface;
-using ShopProject.Services.Modules.Domain.User.Interface;
-using ShopProject.Services.Modules.Mapping.User;
 using ShopProject.View.AdminPage.UserManagement.User;
 using System;
 using System.Collections;
@@ -19,6 +14,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using ShopProject.Services.Infrastructure.Mediator;
+using ShopProject.Services.Modules.Common.Interface;
+using ShopProject.Services.Modules.Control.Interface;
+using ShopProject.Services.Modules.Domain.User.Interface;
+using ShopProject.Services.Modules.Mapping.User;
 
 namespace ShopProject.ViewModel.AdminPage.UserManagement.User
 {

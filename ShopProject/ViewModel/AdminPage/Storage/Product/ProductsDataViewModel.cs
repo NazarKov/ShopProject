@@ -1,19 +1,12 @@
 ﻿using ShopProject.Controls.MessegeBox.Enum;
-using ShopProject.Controls.Paginator; 
+using ShopProject.Controls.Paginator;
 using ShopProject.Infrastructure.Mvvm;
 using ShopProject.Infrastructure.Mvvm.Command;
 using ShopProject.Infrastructure.Mvvm.Interface;
 using ShopProject.Model.Domain.Paginator;
 using ShopProject.Model.Enum;
 using ShopProject.Model.Navigation;
-using ShopProject.Model.UI.Product;
-using ShopProject.Services.Infrastructure.Mediator;
-using ShopProject.Services.Modules.Common;
-using ShopProject.Services.Modules.Common.Interface;
-using ShopProject.Services.Modules.Control.Interface;
-using ShopProject.Services.Modules.Domain.Product.Interface;
-using ShopProject.Services.Modules.Domain.Storage.Interface;
-using ShopProject.Services.Modules.Mapping.Product;
+using ShopProject.Model.UI.Product; 
 using ShopProject.View.AdminPage.Storage.Product;
 using ShopProject.View.AdminPage.Storage.Tools;
 using ShopProject.View.Integration.Excel.Export;
@@ -29,10 +22,17 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using ShopProject.Services.Infrastructure.Mediator;
+using ShopProject.Services.Modules.Common.Interface;
+using ShopProject.Services.Modules.Control.Interface;
+using ShopProject.Services.Modules.Domain.Product.Interface;
+using ShopProject.Services.Modules.Domain.Storage.Interface;
+using ShopProject.Services.Modules.Mapping.Product;
+using ShopProject.Services.Modules.Common;
 
 namespace ShopProject.ViewModel.AdminPage.Storage.Product
 {
-    internal class ProductsDataViewModel:ViewModel<ProductsDataViewModel> , IViewModelLoadResourse
+    internal class ProductsDataViewModel : ViewModel<ProductsDataViewModel>, IViewModelLoadResourse, IViewModelRefresh
     {
         private readonly ICommand _openCreateProductWindowCommand; 
         private readonly ICommand _updateSizeGridCommand;
@@ -40,14 +40,14 @@ namespace ShopProject.ViewModel.AdminPage.Storage.Product
         private readonly ICommand _openDeliveriOfProductCommand;
         private readonly ICommand _openExportProductToExelCommand;
         private readonly ICommand _openImportProductWhichExelCommand;
-        private readonly ICommand _searchCommand;
-
+        private readonly ICommand _searchCommand; 
         private readonly IProductServiсe _productService;
         private readonly IStorageService _storageService;
         private readonly IMessageBoxControlService _messageBoxControlService;
         private readonly IHandlerOperationResultService _handlerOperationResultService;
-        private bool _reloadField; 
-        private bool _isReadyUpdateDataGriedView;  
+        private bool _reloadField;
+        private bool _isInitialized;
+        private bool _isReadyUpdateDataGriedView; 
         public ProductsDataViewModel(IProductServiсe productServiсe, IMessageBoxControlService messageBoxControlService , IStorageService storageService, IHandlerOperationResultService handlerOperationResultService)
         {
             _productService = productServiсe;
@@ -73,16 +73,33 @@ namespace ShopProject.ViewModel.AdminPage.Storage.Product
 
             Paginator.Callback = async (int i) => { await UpdateDataGridView(i); };
 
-            MediatorService.AddEventAsync(NavigationButton.ReloadProduct.ToString(), async () =>{ await SafeExecuteAsync(SetFieldPage); }); 
+            MediatorService.AddEventAsync(NavigationButton.ReloadProduct.ToString(), async () =>{ await SafeExecuteAsync(RefreshPage); }); 
         }
 
         public async Task LoadResourse()
         {
+            if (_isInitialized)
+            {
+                await RefreshAsync();
+                return;
+            }
+
             await SafeExecuteAsync(async () =>
             {
                 await SetFieldPage();
             });
+
+            _isInitialized = true;
         }
+
+        public async Task RefreshAsync()
+        {
+            await SafeExecuteAsync(async () =>
+            {
+                await RefreshPage();
+            });
+        }
+
         private string _searchItem;
         public string SearchItem
         {
@@ -180,6 +197,11 @@ namespace ShopProject.ViewModel.AdminPage.Storage.Product
             await SetFieldDataGridView(int.Parse(CountShowList.ElementAt(SelectIndexCountShowList)), 1, true); 
             _reloadField = true;
         } 
+        public async Task RefreshPage()
+        {
+            await SetFiledStatusBar();
+            await UpdateDataGridView(Paginator.SelectIndexButton,true); 
+        }
 
         private void SetComboBox()
         {
@@ -205,10 +227,13 @@ namespace ShopProject.ViewModel.AdminPage.Storage.Product
             var result = await _productService.GetProductStatistics();
             if (result.IsSuccess)
             {
-                StatusBarCountProduct = $"Кількість товарів: {result.Data.CountProductAllStatus}   " +
-                                   $"Кількість товарів в наявності: {result.Data.CountProductInStockStatus}  " +
-                                   $"Кількість товарів не в наявносіть: {result.Data.CountProductOutStockStatus}  " +
-                                   $"Кількксть товарів в архіві: {result.Data.CountProductArchivedStauts}  ";
+                if (result.Data != null)
+                {
+                    StatusBarCountProduct = $"Кількість товарів: {result.Data.CountProductAllStatus}   " +
+                                       $"Кількість товарів в наявності: {result.Data.CountProductInStockStatus}  " +
+                                       $"Кількість товарів не в наявносіть: {result.Data.CountProductOutStockStatus}  " +
+                                       $"Кількксть товарів в архіві: {result.Data.CountProductArchivedStauts}  ";
+                }
             }
             else
             {
@@ -232,12 +257,8 @@ namespace ShopProject.ViewModel.AdminPage.Storage.Product
                             Paginator.CountButton = 1;
                         }
                         else
-                        {
-                            Application.Current.Dispatcher.Invoke(() =>
-                            {
-                                Paginator.ReloadButton = true;
-                                Paginator.CountButton = result.Data.Pages;
-                            });
+                        { 
+                            Paginator.CountButton = result.Data.Pages;
                         }
                     }
                     if (result.Data.Data != null)
@@ -254,7 +275,7 @@ namespace ShopProject.ViewModel.AdminPage.Storage.Product
         }
 
         private async Task UpdateDataGridView(int page = 1,bool reloadbutton = false)
-        {
+        { 
             if (_isReadyUpdateDataGriedView)
             {
                 if (ProductList != null && ProductList.Count > 0)
@@ -290,10 +311,10 @@ namespace ShopProject.ViewModel.AdminPage.Storage.Product
 
             try
             {
-                await Task.Delay(1000, _searchCts.Token); 
+                await Task.Delay(2000, _searchCts.Token); 
                 await SafeExecuteAsync(async () =>
                 {
-                    await UpdateDataGridView();
+                    await UpdateDataGridView(Paginator.SelectIndexButton, true);
                 });
             }
             catch (TaskCanceledException) { }
@@ -316,16 +337,19 @@ namespace ShopProject.ViewModel.AdminPage.Storage.Product
                     Enum.Parse<TypeStatusProduct>(Enum.GetNames(typeof(TypeStatusProduct)).ToList().ElementAt(SelectedStatusProduct)));
             }
             if (result.IsSuccess)
-            { 
-                if (result.Data.Data.Count() > 0 & result.Data.Pages == 0)
+            {
+                if (result.Data != null&&result.Data.Data != null)
                 {
-                    Paginator.CountButton = 1;
-                }
-                else
-                {
-                    Paginator.CountButton = result.Data.Pages;
-                }
-                ProductList = result.Data.Data.ToProductModel().ToList();
+                    if (result.Data.Data.Count() > 0 & result.Data.Pages == 0)
+                    {
+                        Paginator.CountButton = 1;
+                    }
+                    else
+                    {
+                        Paginator.CountButton = result.Data.Pages;
+                    }
+                    ProductList = result.Data.Data.ToProductModel().ToList();
+                } 
             }
             else
             {
@@ -349,22 +373,19 @@ namespace ShopProject.ViewModel.AdminPage.Storage.Product
                     _productService.SetProductOnSession(products[0]);
                 var windwow = App.Container.GetNewViewWithViewModel<UpdateProductView, UpdateProductViewModel>();
                 windwow.ShowDialog();
+                await RefreshPage();
             } 
             else if (products.Count > 0)
             {
                 _productService.SetProductsOnSession(products.ToList());
                 var windwow = App.Container.GetNewViewWithViewModel<UpdateProductRangeView, UpdateProductRangeViewModel>();
                 windwow.ShowDialog();
+                await RefreshPage();
             }
 
             if (products.Count == 0)
             {
                 await _messageBoxControlService.Show("Ви не обрали елемент.", "Warninng", MessageBoxType.Warning, "StorageSnadow");
-            }
-            else
-            {
-                Paginator.IsUseSelectIndextButton = true;
-                await UpdateDataGridView(Paginator.SelectIndexButton, true);
             } 
         }
 
@@ -383,19 +404,30 @@ namespace ShopProject.ViewModel.AdminPage.Storage.Product
                         var result = await _productService.UpdateParameter(nameof(item.Status), TypeStatusProduct.Archived, item);
                         if (result.IsSuccess)
                         {
-                            await SetFieldPage();
+                            await RefreshPage();
                             await _messageBoxControlService.Show("Товар перенесено в архів.", "Informations", MessageBoxType.Success, "StorageSnadow"); 
                         }
                         else
-                        {
-                            await _handlerOperationResultService.CheckOperaionResultErrorStatus(result);
-                            await _messageBoxControlService.Show("Невдалося виконати операцію.", "Error", MessageBoxType.Error, "StorageSnadow"); 
+                        { 
+                            await _messageBoxControlService.Show(await _handlerOperationResultService.CheckOperaionResultErrorStatus(result), "Error", MessageBoxType.Error, "StorageSnadow"); 
                         } 
                     }
                 }
                 else if(products.Count > 1)
                 {
-                    // зробити можливість міняти статус на декількох елементах
+                    if (await _messageBoxControlService.Show("Перенести?.", "Informations", MessageBoxType.Question, "StorageSnadow"))
+                    { 
+                        var result = await _productService.UpdateParameterRange("Status", TypeStatusProduct.Archived, products);
+                        if (result.IsSuccess)
+                        {
+                            await RefreshPage();
+                            await _messageBoxControlService.Show("Товар перенесено в архів.", "Informations", MessageBoxType.Success, "StorageSnadow");
+                        }
+                        else
+                        { 
+                            await _messageBoxControlService.Show(await _handlerOperationResultService.CheckOperaionResultErrorStatus(result), "Error", MessageBoxType.Error, "StorageSnadow");
+                        }
+                    }
                 }
                 else
                 {
@@ -419,19 +451,30 @@ namespace ShopProject.ViewModel.AdminPage.Storage.Product
                         var result = await _productService.UpdateParameter(nameof(item.Status), TypeStatusProduct.OutStock, item);
                         if (result.IsSuccess)
                         {
-                            await SetFieldPage();
+                            await RefreshPage();
                             await _messageBoxControlService.Show("Товар перенесено.", "Informations", MessageBoxType.Success, "StorageSnadow");
                         }
                         else
-                        {
-                            await _handlerOperationResultService.CheckOperaionResultErrorStatus(result);
-                            await _messageBoxControlService.Show("Невдалося виконати операцію.", "Error", MessageBoxType.Error, "StorageSnadow");
+                        { 
+                            await _messageBoxControlService.Show(await _handlerOperationResultService.CheckOperaionResultErrorStatus(result), "Error", MessageBoxType.Error, "StorageSnadow");
                         }
                     }
                 }
                 else if (products.Count > 1)
                 {
-                    // зробити можливість міняти статус на декількох елементах
+                    if (await _messageBoxControlService.Show("Перенести?.", "Informations", MessageBoxType.Question, "StorageSnadow"))
+                    {
+                        var result = await _productService.UpdateParameterRange("Status", TypeStatusProduct.OutStock, products);
+                        if (result.IsSuccess)
+                        {
+                            await RefreshPage();
+                            await _messageBoxControlService.Show("Товар перенесено.", "Informations", MessageBoxType.Success, "StorageSnadow");
+                        }
+                        else
+                        { 
+                            await _messageBoxControlService.Show(await _handlerOperationResultService.CheckOperaionResultErrorStatus(result), "Error", MessageBoxType.Error, "StorageSnadow");
+                        }
+                    }
                 }
                 else
                 {
@@ -463,12 +506,12 @@ namespace ShopProject.ViewModel.AdminPage.Storage.Product
         private void UpdateSizes()
         {
             Heigth = (int)Application.Current.MainWindow.ActualHeight - 280;
-        }  
+        } 
+
         public ICommand UpdateProductDataGridView => _updateProductDataGridViewCommand;
         public ICommand OpenCreateProductWindowCommand => _openCreateProductWindowCommand; 
         public ICommand OpenDeliveriOfProductCommand => _openDeliveriOfProductCommand;
         public ICommand OpenExportProductToExelCommand => _openExportProductToExelCommand;
-        public ICommand OpenImportProductWhichExelCommand => _openImportProductWhichExelCommand;
-
+        public ICommand OpenImportProductWhichExelCommand => _openImportProductWhichExelCommand; 
     }
 } 

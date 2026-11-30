@@ -1,11 +1,10 @@
-﻿using GreetClient;
-using ShopProject.Model.Domain.Setting;
+﻿using ShopProject.Model.Domain.Setting;
 using ShopProject.Resource.template;
-using ShopProject.Services.Integration.Printing.Interface;
-using ShopProject.Services.Modules.Setting.Interface; 
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using ShopProject.Services.Integration.Printing.Interface;
+using ShopProject.Services.Modules.Setting.Interface;
 
 namespace ShopProject.Services.Integration.Printing
 {

@@ -1,11 +1,11 @@
 ﻿using ShopProject.Model.Domain.Operation;
 using ShopProject.Model.UI.Operation;
-using ShopProject.Services.Modules.Mapping.Discount;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ShopProject.Services.Modules.Mapping.Discount;
 
 namespace ShopProject.Services.Modules.Mapping.Operation
 {
@@ -25,7 +25,7 @@ namespace ShopProject.Services.Modules.Mapping.Operation
                 TypePayment = item.TypePayment, 
             };
 
-            var products = new List<ShopProject.Model.Domain.Product.Product>();
+            var products = new List<Model.Domain.Product.Product>();
             foreach(var product in item.Products)
             {
                 products.Add(product.Product);
@@ -34,7 +34,7 @@ namespace ShopProject.Services.Modules.Mapping.Operation
             return result;
         }
 
-        public static OperationModel ToOperationModel(this ShopProject.Model.Domain.Operation.Operation item)
+        public static OperationModel ToOperationModel(this Model.Domain.Operation.Operation item)
         {
             var result = new OperationModel()
             {

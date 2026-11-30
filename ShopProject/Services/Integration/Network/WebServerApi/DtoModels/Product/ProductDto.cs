@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
-namespace ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.Product
+namespace ShopProject.Services.Integration.Network.WebServerApi.DtoModels.Product
 {
     public class ProductDto
     {

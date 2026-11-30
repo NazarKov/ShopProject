@@ -1,11 +1,11 @@
 ﻿using ShopProject.Infrastructure.Mvvm;
 using ShopProject.Infrastructure.Mvvm.Interface;
 using ShopProject.Model.Navigation;
-using ShopProject.Services.Infrastructure.Mediator;
-using ShopProject.Services.Modules.Domain.User.Interface;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using ShopProject.Services.Infrastructure.Mediator;
+using ShopProject.Services.Modules.Domain.User.Interface;
 
 namespace ShopProject.ViewModel.Common.Authorization
 {

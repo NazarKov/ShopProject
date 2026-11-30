@@ -1,21 +1,21 @@
-﻿using ShopProject.Model.Domain.Discount; 
-using ShopProject.Model.Domain.Product;
-using ShopProject.Model.Domain.ProductUnit;
+﻿using ShopProject.Model.Domain.Discount;
+using ShopProject.Model.Domain.Product; 
 using ShopProject.Model.Enum;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.Product;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.Product;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ProductUnitModel = ShopProject.Model.Domain.ProductUnit.ProductUnit;
 
 namespace ShopProject.Services.Modules.Mapping.Product
 {
     public static class ApiProductMappingExtensions
     {
-        public static ShopProject.Model.Domain.Product.Product ToProduct(this ProductDto item,IEnumerable<ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED> codesUKTZED , IEnumerable<ShopProject.Model.Domain.ProductUnit.ProductUnit> productUnits)
+        public static Model.Domain.Product.Product ToProduct(this ProductDto item,IEnumerable<Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED> codesUKTZED , IEnumerable<ProductUnitModel> productUnits)
         {
-            var result = new ShopProject.Model.Domain.Product.Product()
+            var result = new Model.Domain.Product.Product()
             {
                 ID = Guid.Parse(item.ID),
                 Status = (TypeStatusProduct)item.Status,
@@ -42,13 +42,13 @@ namespace ShopProject.Services.Modules.Mapping.Product
                     result.Unit = productUnits.First(i => i.ID == item.Unit_ID);
                 }
             }
-            result.Discount = new ShopProject.Model.Domain.Discount.Discount();
+            result.Discount = new Model.Domain.Discount.Discount();
             return result;
         }
-        public static IEnumerable<ShopProject.Model.Domain.Product.Product> ToProduct(this IEnumerable<ProductDto> items, IEnumerable<ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED> codesUKTZED, 
-            IEnumerable<ShopProject.Model.Domain.ProductUnit.ProductUnit> productUnits)
+        public static IEnumerable<Model.Domain.Product.Product> ToProduct(this IEnumerable<ProductDto> items, IEnumerable<Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED> codesUKTZED, 
+            IEnumerable<ProductUnitModel> productUnits)
         {
-            var result = new List<ShopProject.Model.Domain.Product.Product>();
+            var result = new List<Model.Domain.Product.Product>();
             foreach (var item in items) 
             {
                 result.Add(ToProduct(item, codesUKTZED , productUnits));
@@ -65,7 +65,7 @@ namespace ShopProject.Services.Modules.Mapping.Product
                 CountProductInStockStatus = item.CountProductInStockStatus,
             };
         }
-        public static UpdateProductDto ToUpdateProductDto(this ShopProject.Model.Domain.Product.Product item)
+        public static UpdateProductDto ToUpdateProductDto(this Model.Domain.Product.Product item)
         {
             var product = new UpdateProductDto()
             {
@@ -93,7 +93,7 @@ namespace ShopProject.Services.Modules.Mapping.Product
             }
             return product;
         }
-        public static IEnumerable<UpdateProductDto> ToUpdateProductDto(this List<ShopProject.Model.Domain.Product.Product> items)
+        public static IEnumerable<UpdateProductDto> ToUpdateProductDto(this IEnumerable<Model.Domain.Product.Product> items)
         {
             var result = new List<UpdateProductDto>();
             foreach (var item in items)
@@ -103,7 +103,7 @@ namespace ShopProject.Services.Modules.Mapping.Product
             return result;
         }
 
-        public static CreateProductDto ToCreateProductDto(this ShopProject.Model.Domain.Product.Product item)
+        public static CreateProductDto ToCreateProductDto(this Model.Domain.Product.Product item)
         {
             var product = new CreateProductDto()
             {
@@ -131,7 +131,7 @@ namespace ShopProject.Services.Modules.Mapping.Product
             }
             return product;
         }
-        public static IEnumerable<CreateProductDto> ToCreateProductDto(this IEnumerable<ShopProject.Model.Domain.Product.Product> items)
+        public static IEnumerable<CreateProductDto> ToCreateProductDto(this IEnumerable<Model.Domain.Product.Product> items)
         {
             var products = new List<CreateProductDto>();
             foreach (var item in items) 

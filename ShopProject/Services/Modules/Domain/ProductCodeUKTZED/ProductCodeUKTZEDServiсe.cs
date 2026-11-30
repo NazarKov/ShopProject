@@ -1,18 +1,16 @@
-﻿using ShopProject.Model.Domain.Paginator; 
+﻿using ShopProject.Model.Domain.Paginator;
 using ShopProject.Model.Enum; 
-using ShopProject.Model.UI.ProductUnit;
-using ShopProject.Services.Integration.Network.WebServerApi.Interface;
-using ShopProject.Services.Modules.Common;
-using ShopProject.Services.Modules.Common.Enum;
-using ShopProject.Services.Modules.Domain.ProductCodeUKTZED.Interface;
-using ShopProject.Services.Modules.Mapping.ProductCodeUKTZED;
-using ShopProject.Services.Modules.Mapping.ProductUnit;
-using ShopProject.Services.Modules.Session.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks; 
+using System.Threading.Tasks;
 using ProductCodeUKTZEDModel = ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED;
+using ShopProject.Services.Integration.Network.WebServerApi.Interface;
+using ShopProject.Services.Modules.Common.Enum;
+using ShopProject.Services.Modules.Common;
+using ShopProject.Services.Modules.Domain.ProductCodeUKTZED.Interface;
+using ShopProject.Services.Modules.Mapping.ProductCodeUKTZED;
+using ShopProject.Services.Modules.Session.Interface;
 
 namespace ShopProject.Services.Modules.Domain.ProductCodeUKTZED
 {
@@ -255,7 +253,7 @@ namespace ShopProject.Services.Modules.Domain.ProductCodeUKTZED
             }
         }
 
-        public async Task<IEnumerable<ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED>> GetFromSession()
+        public async Task<IEnumerable<ProductCodeUKTZEDModel>> GetFromSession()
         {
             var codes = _sessionService.ProductCodesUKTZED;
             if (codes != null)
@@ -283,12 +281,12 @@ namespace ShopProject.Services.Modules.Domain.ProductCodeUKTZED
             throw new Exception("Невдалося завантажити продуктові коди"); 
         }
 
-        public void SetOnSession(ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED item)
+        public void SetOnSession(ProductCodeUKTZEDModel item)
         {
             _sessionService.UpdateProductCodeUKTZED = item;
         }
 
-        public ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED GetProductCodeUKTZEDFromSession()
+        public ProductCodeUKTZEDModel GetProductCodeUKTZEDFromSession()
         {
             var result = _sessionService.UpdateProductCodeUKTZED;
             if (result != null)

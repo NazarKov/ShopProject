@@ -121,7 +121,7 @@ namespace ShopProject.Services.Modules.Domain.PoinOfSale.SaleMenu
             } 
         }  
         
-        public ShopProject.Model.Domain.User.User GetUserFromSession()
+        public Model.Domain.User.User GetUserFromSession()
         {
             return _sessionService.User;
         }

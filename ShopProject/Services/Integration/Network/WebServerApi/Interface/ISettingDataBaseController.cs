@@ -1,5 +1,5 @@
 ﻿using ShopProject.Services.Integration.Network.WebServerApi.Common;
-using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.ControlWebServer; 
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.ControlWebServer;
 using System.Threading.Tasks;
 
 namespace ShopProject.Services.Integration.Network.WebServerApi.Interface

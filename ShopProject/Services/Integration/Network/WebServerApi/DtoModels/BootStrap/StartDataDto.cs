@@ -1,8 +1,8 @@
-﻿using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.ProductCodeUKTZED;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.ProductUnit;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.UserRole; 
-using System.Collections.Generic; 
-using System.Text.Json.Serialization; 
+﻿using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.ProductCodeUKTZED;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.ProductUnit;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.UserRole;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace ShopProject.Services.Integration.Network.WebServerApi.DtoModels.BootStrap
 {

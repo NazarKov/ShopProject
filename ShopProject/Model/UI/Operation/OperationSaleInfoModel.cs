@@ -2,9 +2,9 @@
 using ShopProject.Model.Enum;
 using ShopProject.Model.Navigation;
 using ShopProject.Model.UI.Product;
-using ShopProject.Services.Infrastructure.Mediator;
 using System;
 using System.Collections.ObjectModel;
+using ShopProject.Services.Infrastructure.Mediator;
 
 namespace ShopProject.Model.UI.Operation
 {

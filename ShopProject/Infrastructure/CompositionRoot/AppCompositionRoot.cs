@@ -32,9 +32,10 @@ namespace ShopProject.Infrastructure.CompositionRoot
             return ServiceProvider.Get<T>();
         }
 
-        private static void ViewModelLoadResourse<TView>(TView viewModel) where TView : FrameworkElement
-        {
-            if (viewModel.DataContext is IViewModelLoadResourse vm)
+        private static void ViewModelLoadResourse<TView>(TView view) where TView : FrameworkElement
+        { 
+
+            if (view.DataContext is IViewModelLoadResourse vm)
             {
                 vm.LoadResourse();
             }

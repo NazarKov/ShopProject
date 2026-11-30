@@ -344,7 +344,7 @@ namespace ShopProject.Services.Modules.Domain.PoinOfSale.TaxObject
             return _sessionService.BindingTaxObject;
         }
 
-        public async Task<OperationResult<bool>> AddBindingOperationRecorderToTaxObject(Guid idTaxObject , IEnumerable<ShopProject.Model.Domain.OperationRecorder.OperationRecorder> operationRecorders)
+        public async Task<OperationResult<bool>> AddBindingOperationRecorderToTaxObject(Guid idTaxObject , IEnumerable<Model.Domain.OperationRecorder.OperationRecorder> operationRecorders)
         {
             var result = new OperationResult<bool>(); 
             var response = await _webServerService.DataBase.TaxObjectController.AddBindingOperationRecorder(idTaxObject.ToString(),operationRecorders.ToOperationRecorderDto());
@@ -359,7 +359,7 @@ namespace ShopProject.Services.Modules.Domain.PoinOfSale.TaxObject
             return result;
         }
 
-        public async Task<OperationResult<bool>> AddBindingUserToTaxObject(Guid idTaxObject, IEnumerable<ShopProject.Model.Domain.User.User> users)
+        public async Task<OperationResult<bool>> AddBindingUserToTaxObject(Guid idTaxObject, IEnumerable<Model.Domain.User.User> users)
         { 
             var result = new OperationResult<bool>();
             var response = await _webServerService.DataBase.TaxObjectController.AddBindingUser(idTaxObject.ToString(), users.ToUserDto(_sessionService.Roles.ToUserRoleDto()));
@@ -389,14 +389,14 @@ namespace ShopProject.Services.Modules.Domain.PoinOfSale.TaxObject
             return result;
         } 
 
-        public void SetPoinOfSaleOnSession(TaxObjectModel taxObject, ShopProject.Model.Domain.OperationRecorder.OperationRecorder operationRecorder)
+        public void SetPoinOfSaleOnSession(TaxObjectModel taxObject, Model.Domain.OperationRecorder.OperationRecorder operationRecorder)
         {
             var workingShift = new WorkingShift();
             if (_sessionService.WorkingShiftStatus != null)
             {
                 workingShift = _sessionService.WorkingShiftStatus.WorkingShift;
             }
-            _sessionService.WorkingShiftStatus = new ShopProject.Model.Domain.WorkingShift.WorkingShiftStatus()
+            _sessionService.WorkingShiftStatus = new WorkingShiftStatus()
             { 
                 TaxObject = taxObject,
                 OperationRecorder = operationRecorder, 

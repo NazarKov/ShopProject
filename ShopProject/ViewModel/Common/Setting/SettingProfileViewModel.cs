@@ -4,17 +4,17 @@ using ShopProject.Model.Domain.Notification;
 using ShopProject.Model.Navigation;
 using ShopProject.Model.UI.User;
 using ShopProject.Model.UI.UserRole;
-using ShopProject.Services.Infrastructure.Mediator;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
 using ShopProject.Services.Infrastructure.Mediator.Notifications;
+using ShopProject.Services.Infrastructure.Mediator;
 using ShopProject.Services.Modules.Control.Interface;
 using ShopProject.Services.Modules.Domain.User.Interface;
 using ShopProject.Services.Modules.Domain.UserRole.Interface;
 using ShopProject.Services.Modules.Mapping.User;
 using ShopProject.Services.Modules.Mapping.UserRole;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Input;
 
 namespace ShopProject.ViewModel.Common.Setting
 {

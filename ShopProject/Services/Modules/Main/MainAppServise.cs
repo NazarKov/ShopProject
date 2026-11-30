@@ -7,7 +7,7 @@ using ShopProject.Services.Modules.Main.Interface;
 using ShopProject.Services.Modules.Resourse.Interface;
 using ShopProject.Services.Modules.Session.Interface;
 using ShopProject.Services.Modules.Setting.Interface;
-using System;  
+using System;
 using System.Threading.Tasks;
 
 namespace ShopProject.Services.Modules.Main

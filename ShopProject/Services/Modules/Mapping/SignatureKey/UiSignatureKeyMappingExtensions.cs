@@ -10,9 +10,9 @@ namespace ShopProject.Services.Modules.Mapping.SignatureKey
 {
     internal static class UiSignatureKeyMappingExtensions
     {
-        public static ShopProject.Model.Domain.SignatureKey.SignatureKey ToSignatureKey(this SignatureKeyModel item)
+        public static Model.Domain.SignatureKey.SignatureKey ToSignatureKey(this SignatureKeyModel item)
         {
-            return new ShopProject.Model.Domain.SignatureKey.SignatureKey()
+            return new Model.Domain.SignatureKey.SignatureKey()
             {
                 Signature = item.Signature,
                 SignaturePassword = item.SignaturePassword,
@@ -21,7 +21,7 @@ namespace ShopProject.Services.Modules.Mapping.SignatureKey
                 ID = item.ID,
             };
         }
-        public static SignatureKeyModel ToSignatureKeyModel(this ShopProject.Model.Domain.SignatureKey.SignatureKey item)
+        public static SignatureKeyModel ToSignatureKeyModel(this Model.Domain.SignatureKey.SignatureKey item)
         {
             return new SignatureKeyModel()
             {

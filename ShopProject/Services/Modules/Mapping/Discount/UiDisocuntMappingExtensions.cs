@@ -10,7 +10,7 @@ namespace ShopProject.Services.Modules.Mapping.Discount
 {
     public static class UiDisocuntMappingExtensions
     {
-        public static DiscountModel ToDiscountModel(this ShopProject.Model.Domain.Discount.Discount item)
+        public static DiscountModel ToDiscountModel(this Model.Domain.Discount.Discount item)
         {
             return new DiscountModel()
             {
@@ -25,9 +25,9 @@ namespace ShopProject.Services.Modules.Mapping.Discount
             };
         }
 
-        public static ShopProject.Model.Domain.Discount.Discount ToDiscount(this DiscountModel item)
+        public static Model.Domain.Discount.Discount ToDiscount(this DiscountModel item)
         {
-            return new ShopProject.Model.Domain.Discount.Discount()
+            return new Model.Domain.Discount.Discount()
             {
                 TotalDiscount = item.TotalDiscount,
                 ID = item.ID,

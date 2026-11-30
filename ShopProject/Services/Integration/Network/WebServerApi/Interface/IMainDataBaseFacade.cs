@@ -25,5 +25,6 @@ namespace ShopProject.Services.Integration.Network.WebServerApi.Interface
         public DiscountController DiscountController { get; }
         public GiftCertificatesController GiftCertificatesController { get; }
         public BootStrapController BootStrapController { get; }
+        public StickerTemplateController StickerTemplateController { get; }
     }
 }

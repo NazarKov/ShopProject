@@ -1,7 +1,7 @@
 ﻿using ShopProject.Model.Domain.Paginator;
 using ShopProject.Model.Enum;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.GiftCertificate;
-using ShopProject.Services.Integration.Network.WebServerApi.Common; 
+using ShopProject.Services.Integration.Network.WebServerApi.Common;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.GiftCertificate;
 using System;
 using System.Collections.Generic;
 using System.Linq;

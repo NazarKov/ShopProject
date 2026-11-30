@@ -1,8 +1,7 @@
 ﻿using DocumentFormat.OpenXml.Wordprocessing;
-using ShopProject.Model.Integration.Windows;
+using ShopProject.Model.Integration.Windows; 
 using ShopProject.Services.Integration.Windows.WindowsService.Helper;
 using ShopProject.Services.Integration.Windows.WindowsService.Interface;
-using ShopProject.Services.Modules.Setting;
 using ShopProject.Services.Modules.Setting.Interface;
 using System;
 using System.Collections.Generic;

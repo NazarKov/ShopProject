@@ -2,15 +2,9 @@
 using ShopProject.Controls.Paginator;
 using ShopProject.Infrastructure.Mvvm;
 using ShopProject.Infrastructure.Mvvm.Interface;
-using ShopProject.Model.Domain.Paginator; 
+using ShopProject.Model.Domain.Paginator;
 using ShopProject.Model.Enum;
 using ShopProject.Model.UI.ProductCodeUKTZED;
-using ShopProject.Services.Infrastructure.Mediator;
-using ShopProject.Services.Modules.Common;
-using ShopProject.Services.Modules.Common.Interface;
-using ShopProject.Services.Modules.Control.Interface;
-using ShopProject.Services.Modules.Domain.ProductCodeUKTZED.Interface;
-using ShopProject.Services.Modules.Mapping.ProductCodeUKTZED;
 using ShopProject.View.AdminPage.Storage.ProductCodeUKTZED;
 using ShopProject.ViewModel.StoragePage.ProductCodeUKTZEDPage;
 using System;
@@ -22,6 +16,12 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using ShopProject.Services.Infrastructure.Mediator;
+using ShopProject.Services.Modules.Common.Interface;
+using ShopProject.Services.Modules.Common;
+using ShopProject.Services.Modules.Control.Interface;
+using ShopProject.Services.Modules.Domain.ProductCodeUKTZED.Interface;
+using ShopProject.Services.Modules.Mapping.ProductCodeUKTZED;
 
 namespace ShopProject.ViewModel.AdminPage.Storage.ProductCodeUKTZED
 {

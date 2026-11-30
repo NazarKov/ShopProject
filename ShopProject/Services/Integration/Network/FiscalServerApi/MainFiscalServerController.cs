@@ -1,17 +1,17 @@
-﻿using FiscalServerApi; 
+﻿using FiscalServerApi;
 using ShopProject.Model.Domain.Operation;
 using ShopProject.Model.Domain.Order;
-using ShopProject.Model.Domain.Product; 
+using ShopProject.Model.Domain.Product;
 using ShopProject.Model.Domain.SignatureKey;
 using ShopProject.Model.Domain.WorkingShift;
 using ShopProject.Model.Enum;
+using SigningFileLib;
+using System;
+using System.Collections.Generic;
 using ShopProject.Services.Integration.File.Xml;
 using ShopProject.Services.Integration.Network.FiscalServerApi.Helpers;
 using ShopProject.Services.Modules.Common;
-using SigningFileLib;
-using System;
 using ShopProject.Services.Modules.Mapping.OperaionResult;
-using System.Collections.Generic;  
 
 namespace ShopProject.Services.Integration.Network.FiscalServerApi
 {

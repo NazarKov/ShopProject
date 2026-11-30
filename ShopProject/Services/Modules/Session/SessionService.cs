@@ -7,14 +7,14 @@ using ShopProject.Model.Domain.Setting;
 using ShopProject.Model.Domain.TaxObject;
 using ShopProject.Model.Domain.User;
 using ShopProject.Model.Domain.UserRole;
-using ShopProject.Model.Domain.WorkingShift; 
-using ShopProject.Services.Modules.Session.Interface; 
-using ShopProject.Services.Modules.Setting.Interface; 
+using ShopProject.Model.Domain.WorkingShift;
+using ShopProject.Services.Modules.Session.Interface;
+using ShopProject.Services.Modules.Setting.Interface;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 using System.Threading.Tasks;
-using System.Windows.Controls; 
+using System.Windows.Controls;
 
 namespace ShopProject.Services.Modules.Session
 {

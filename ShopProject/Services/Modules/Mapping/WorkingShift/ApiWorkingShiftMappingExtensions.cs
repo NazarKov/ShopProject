@@ -1,9 +1,8 @@
 ﻿using ShopProject.Model.Domain.MediaAccessControl;
 using ShopProject.Model.Domain.WorkingShift;
 using ShopProject.Model.Enum;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.WorkingShift;
 using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.WorkingShift;
-using ShopProject.Services.Modules.Mapping.MediaAccess; 
+using ShopProject.Services.Modules.Mapping.MediaAccess;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +13,7 @@ namespace ShopProject.Services.Modules.Mapping.WorkingShift
 {
     public static class ApiWorkingShiftMappingExtensions
     {
-        public static CreateWorkingShiftDto ToCreateWorkingShiftDto(this ShopProject.Model.Domain.WorkingShift.WorkingShift workingShift)
+        public static CreateWorkingShiftDto ToCreateWorkingShiftDto(this Model.Domain.WorkingShift.WorkingShift workingShift)
         {
             var item = new CreateWorkingShiftDto()
             {
@@ -28,7 +27,7 @@ namespace ShopProject.Services.Modules.Mapping.WorkingShift
             }; 
             return item;
         }
-        public static UpdateWorkingShiftDto ToUpdateWorkingShiftDto(this ShopProject.Model.Domain.WorkingShift.WorkingShift workingShift) 
+        public static UpdateWorkingShiftDto ToUpdateWorkingShiftDto(this Model.Domain.WorkingShift.WorkingShift workingShift) 
         { 
             var shift = new UpdateWorkingShiftDto();
             shift.ID= workingShift.ID;
@@ -71,9 +70,9 @@ namespace ShopProject.Services.Modules.Mapping.WorkingShift
             shift.TypeShiftEndAt = (int)workingShift.TypeShiftEndAt; 
             return shift;
         }
-        public static ShopProject.Model.Domain.WorkingShift.WorkingShift ToWorkingShift(this WorkingShiftDto workingShift)
+        public static Model.Domain.WorkingShift.WorkingShift ToWorkingShift(this WorkingShiftDto workingShift)
         {
-            var shift = new ShopProject.Model.Domain.WorkingShift.WorkingShift();
+            var shift = new Model.Domain.WorkingShift.WorkingShift();
             shift.ID = workingShift.ID;
             shift.AmountOfFundsIssued = workingShift.AmountOfFundsIssued;
             shift.AmountOfFundsReceived = workingShift.AmountOfFundsReceived;
@@ -93,12 +92,12 @@ namespace ShopProject.Services.Modules.Mapping.WorkingShift
 
             if (workingShift.UserOpenShiftID != null)
             {
-                shift.UserOpenShift = new ShopProject.Model.Domain.User.User() { ID = Guid.Parse(workingShift.UserOpenShiftID) }; 
+                shift.UserOpenShift = new Model.Domain.User.User() { ID = Guid.Parse(workingShift.UserOpenShiftID) }; 
             }
 
             if(workingShift.UserCloseShiftID != null)
             {
-                shift.UserCloseShift = new ShopProject.Model.Domain.User.User() { ID = Guid.Parse(workingShift.UserCloseShiftID) }; 
+                shift.UserCloseShift = new Model.Domain.User.User() { ID = Guid.Parse(workingShift.UserCloseShiftID) }; 
             }
 
             shift.TotalCheckForShift = workingShift.TotalCheckForShift;

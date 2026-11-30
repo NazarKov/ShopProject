@@ -9,7 +9,7 @@ namespace ShopProject.Services.Modules.Mapping.ProductCodeUKTZED
 {
     public static class UiProductCodeUKTZEDMappingExtensions
     {
-        public static ProductCodeUKTZEDModel ToProductCodeUKTZEDModel(this ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED item)
+        public static ProductCodeUKTZEDModel ToProductCodeUKTZEDModel(this Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED item)
         {
             return new ProductCodeUKTZEDModel()
             {
@@ -19,7 +19,7 @@ namespace ShopProject.Services.Modules.Mapping.ProductCodeUKTZED
                 Status = item.Status,
             };
         }
-        public static IEnumerable<ProductCodeUKTZEDModel> ToProductCodeUKTZEDModel(this IEnumerable<ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED> items)
+        public static IEnumerable<ProductCodeUKTZEDModel> ToProductCodeUKTZEDModel(this IEnumerable<Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED> items)
         {
             var reslut = new List<ProductCodeUKTZEDModel>();
             foreach (var item in items) 
@@ -28,9 +28,9 @@ namespace ShopProject.Services.Modules.Mapping.ProductCodeUKTZED
             }
             return reslut;
         }
-        public static ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED ToProductCodeUKTZED(this ProductCodeUKTZEDModel item)
+        public static Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED ToProductCodeUKTZED(this ProductCodeUKTZEDModel item)
         {
-            return new ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED()
+            return new Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED()
             {
                 Code = item.Code,
                 Status = item.Status,

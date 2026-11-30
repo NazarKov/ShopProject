@@ -1,8 +1,7 @@
 ﻿using ShopProject.Model.Domain.WorkingShift;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.WorkingShift;
 using ShopProject.Services.Integration.Network.WebServerApi.Common;
 using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.WorkingShift;
-using ShopProject.Services.Modules.Mapping.WorkingShift; 
+using ShopProject.Services.Modules.Mapping.WorkingShift;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;

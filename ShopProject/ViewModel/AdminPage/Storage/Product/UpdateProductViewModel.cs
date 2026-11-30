@@ -7,8 +7,14 @@ using ShopProject.Model.UI.Discount;
 using ShopProject.Model.UI.Product;
 using ShopProject.Model.UI.ProductCodeUKTZED;
 using ShopProject.Model.UI.ProductUnit;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using ShopProject.Services.Infrastructure.Mediator.Notifications;
 using ShopProject.Services.Infrastructure.Mediator;
-using ShopProject.Services.Infrastructure.Mediator.Notifications; 
 using ShopProject.Services.Modules.Common.Interface;
 using ShopProject.Services.Modules.Domain.Product.Interface;
 using ShopProject.Services.Modules.Domain.ProductCodeUKTZED.Interface;
@@ -16,12 +22,6 @@ using ShopProject.Services.Modules.Domain.ProductUnit.Interface;
 using ShopProject.Services.Modules.Mapping.Product;
 using ShopProject.Services.Modules.Mapping.ProductCodeUKTZED;
 using ShopProject.Services.Modules.Mapping.ProductUnit;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows; 
-using System.Windows.Input;
 
 namespace ShopProject.ViewModel.AdminPage.Storage.Product
 {
@@ -262,8 +262,7 @@ namespace ShopProject.ViewModel.AdminPage.Storage.Product
             if (result.IsSuccess)
             {
                 SetSuccess("Товар редаговано");
-                await MediatorService.PublishNotificationsAsync<ShowNotificationEvent>(new ShowNotificationEvent(Notification.Succes("Товар", "Товар редаговано")));
-                await MediatorService.ExecuteEventAsync(NavigationButton.ReloadProduct.ToString());
+                await MediatorService.PublishNotificationsAsync<ShowNotificationEvent>(new ShowNotificationEvent(Notification.Succes("Товар", "Товар редаговано"))); 
             }
             else if (result.IsError)
             {

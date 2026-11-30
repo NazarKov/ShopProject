@@ -1,7 +1,7 @@
 ﻿using ShopProject.Model.Domain.Setting;
 using ShopProject.Services.Modules.Domain.Storage.Interface;
 using ShopProject.Services.Modules.Setting.Interface;
-using System; 
+using System;
 
 namespace ShopProject.Services.Modules.Domain.Storage
 {

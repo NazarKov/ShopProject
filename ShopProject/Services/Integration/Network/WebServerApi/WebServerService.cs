@@ -1,8 +1,7 @@
-﻿using ShopProject.Services.Integration.Network.ShopProjectWebServerApi; 
-using ShopProject.Services.Integration.Network.WebServerApi.Controller; 
+﻿using ShopProject.Services.Integration.Network.WebServerApi.Controller;
 using ShopProject.Services.Integration.Network.WebServerApi.Interface;
-using System; 
-using System.Net.Http; 
+using System;
+using System.Net.Http;
 using System.Threading.Tasks;
 
 namespace ShopProject.Services.Integration.Network.WebServerApi

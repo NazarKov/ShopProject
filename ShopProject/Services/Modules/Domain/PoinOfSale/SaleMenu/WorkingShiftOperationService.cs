@@ -1,23 +1,23 @@
 ﻿using ShopProject.Model.Domain.MediaAccessControl;
-using ShopProject.Model.Domain.Operation; 
+using ShopProject.Model.Domain.Operation;
 using ShopProject.Model.Domain.WorkingShift;
 using ShopProject.Model.Enum;
 using ShopProject.Services.Integration.File.Xml;
 using ShopProject.Services.Integration.Network.FiscalServerApi;
 using ShopProject.Services.Integration.Network.WebServerApi.Interface;
 using ShopProject.Services.Modules.Common;
-using ShopProject.Services.Modules.Common.Enum; 
+using ShopProject.Services.Modules.Common.Enum;
 using ShopProject.Services.Modules.Domain.PoinOfSale.SaleMenu.Interface;
 using ShopProject.Services.Modules.Mapping.Discount;
 using ShopProject.Services.Modules.Mapping.Operation;
 using ShopProject.Services.Modules.Mapping.WorkingShift;
 using ShopProject.Services.Modules.Session.Interface;
 using ShopProject.Services.Modules.Setting.Interface;
-using System; 
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks; 
-using OrderModel = ShopProject.Model.Domain.Order.Order; 
+using System.Threading.Tasks;
+using OrderModel = ShopProject.Model.Domain.Order.Order;
 using ProductModel = ShopProject.Model.Domain.Product.Product;
 using WorkingShiftModel = ShopProject.Model.Domain.WorkingShift.WorkingShift;
 
@@ -39,14 +39,14 @@ namespace ShopProject.Services.Modules.Domain.PoinOfSale.SaleMenu
 
         public async Task<OperationResult<string>> OpenShift(WorkingShiftModel shift)
         {
-            var result = _fiscalOperationController.OpenShift(shift, (_settingService.GetSetting<ShopProject.Model.Domain.Setting.OperationRecorderSetting>()).IsTestMode);
+            var result = _fiscalOperationController.OpenShift(shift, (_settingService.GetSetting<Model.Domain.Setting.OperationRecorderSetting>()).IsTestMode);
             if (result.IsError || result.ErrorType == ErrorType.ErrorKey)
             {
                 var key = _sessionService.User.SignatureKey;
                 if (key != null && key.Signature != null && key.SignaturePassword != null)
                 {
                     _fiscalOperationController.AddKey(_sessionService.User.SignatureKey);
-                    result = _fiscalOperationController.OpenShift(shift, (_settingService.GetSetting<ShopProject.Model.Domain.Setting.OperationRecorderSetting>()).IsTestMode);
+                    result = _fiscalOperationController.OpenShift(shift, (_settingService.GetSetting<Model.Domain.Setting.OperationRecorderSetting>()).IsTestMode);
                 }
                 else
                 {
@@ -91,14 +91,14 @@ namespace ShopProject.Services.Modules.Domain.PoinOfSale.SaleMenu
         }
         public async Task<OperationResult<string>> CloseShift(WorkingShiftModel shift)
         {
-            var result = _fiscalOperationController.CloseShift(shift, (_settingService.GetSetting<ShopProject.Model.Domain.Setting.OperationRecorderSetting>()).IsTestMode);
+            var result = _fiscalOperationController.CloseShift(shift, (_settingService.GetSetting<Model.Domain.Setting.OperationRecorderSetting>()).IsTestMode);
             if (result.IsError || result.ErrorType == ErrorType.ErrorKey)
             {
                 var key = _sessionService.User.SignatureKey;
                 if (key != null && key.Signature != null && key.SignaturePassword != null)
                 {
                     _fiscalOperationController.AddKey(_sessionService.User.SignatureKey);
-                    result = _fiscalOperationController.CloseShift(shift, (_settingService.GetSetting<ShopProject.Model.Domain.Setting.OperationRecorderSetting>()).IsTestMode);
+                    result = _fiscalOperationController.CloseShift(shift, (_settingService.GetSetting<Model.Domain.Setting.OperationRecorderSetting>()).IsTestMode);
                 }
                 else
                 {
@@ -135,14 +135,14 @@ namespace ShopProject.Services.Modules.Domain.PoinOfSale.SaleMenu
 
         public async Task<OperationResult<string>> DepositAndWithdrawalMoney(WorkingShiftModel shift, Operation operation)
         {
-            var result = _fiscalOperationController.DepositAndWithdrawalMoney(shift, operation, (_settingService.GetSetting<ShopProject.Model.Domain.Setting.OperationRecorderSetting>()).IsTestMode);
+            var result = _fiscalOperationController.DepositAndWithdrawalMoney(shift, operation, (_settingService.GetSetting<Model.Domain.Setting.OperationRecorderSetting>()).IsTestMode);
             if (result.IsError || result.ErrorType == ErrorType.ErrorKey)
             {
                 var key = _sessionService.User.SignatureKey;
                 if (key != null && key.Signature != null && key.SignaturePassword != null)
                 {
                     _fiscalOperationController.AddKey(_sessionService.User.SignatureKey);
-                    result = _fiscalOperationController.DepositAndWithdrawalMoney(shift, operation, (_settingService.GetSetting<ShopProject.Model.Domain.Setting.OperationRecorderSetting>()).IsTestMode);
+                    result = _fiscalOperationController.DepositAndWithdrawalMoney(shift, operation, (_settingService.GetSetting<Model.Domain.Setting.OperationRecorderSetting>()).IsTestMode);
                 }
                 else
                 {
@@ -219,14 +219,14 @@ namespace ShopProject.Services.Modules.Domain.PoinOfSale.SaleMenu
                 return OperationResult<string>.Fail("Невдалося завантажити зміну");
             } 
 
-            var result = _fiscalOperationController.SendReturnAndFiscalCheck(workingShift, operation, products.ToList(), (_settingService.GetSetting<ShopProject.Model.Domain.Setting.OperationRecorderSetting>()).IsTestMode);
+            var result = _fiscalOperationController.SendReturnAndFiscalCheck(workingShift, operation, products.ToList(), (_settingService.GetSetting<Model.Domain.Setting.OperationRecorderSetting>()).IsTestMode);
             if (result.IsError || result.ErrorType == ErrorType.ErrorKey)
             {
                 var key = _sessionService.User.SignatureKey;
                 if (key != null && key.Signature != null && key.SignaturePassword != null)
                 {
                     _fiscalOperationController.AddKey(_sessionService.User.SignatureKey);
-                    result = _fiscalOperationController.SendReturnAndFiscalCheck(workingShift, operation, products.ToList(), (_settingService.GetSetting<ShopProject.Model.Domain.Setting.OperationRecorderSetting>()).IsTestMode);
+                    result = _fiscalOperationController.SendReturnAndFiscalCheck(workingShift, operation, products.ToList(), (_settingService.GetSetting<Model.Domain.Setting.OperationRecorderSetting>()).IsTestMode);
                 }
                 else
                 {

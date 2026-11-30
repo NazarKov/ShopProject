@@ -10,7 +10,7 @@ namespace ShopProject.Services.Modules.Mapping.TaxObject
 {
     internal static class UiTaxObjectMappingExtensions
     {
-        public static TaxObjectModel ToTaxObjectModel(this ShopProject.Model.Domain.TaxObject.TaxObject item)
+        public static TaxObjectModel ToTaxObjectModel(this Model.Domain.TaxObject.TaxObject item)
         {
             return new TaxObjectModel()
             {
@@ -36,9 +36,9 @@ namespace ShopProject.Services.Modules.Mapping.TaxObject
 
 
 
-        public static ShopProject.Model.Domain.TaxObject.TaxObject ToTaxObject(this TaxObjectModel item)
+        public static Model.Domain.TaxObject.TaxObject ToTaxObject(this TaxObjectModel item)
         {
-            return new ShopProject.Model.Domain.TaxObject.TaxObject()
+            return new Model.Domain.TaxObject.TaxObject()
             {
                 ID = item.ID,
                 Status = item.Status,
@@ -60,9 +60,9 @@ namespace ShopProject.Services.Modules.Mapping.TaxObject
             };
         }
 
-        public static IEnumerable<ShopProject.Model.Domain.TaxObject.TaxObject> ToTaxObjectModel(this IEnumerable<TaxObjectModel> items)
+        public static IEnumerable<Model.Domain.TaxObject.TaxObject> ToTaxObjectModel(this IEnumerable<TaxObjectModel> items)
         {
-            var result = new List<ShopProject.Model.Domain.TaxObject.TaxObject>();
+            var result = new List<Model.Domain.TaxObject.TaxObject>();
             foreach (var item in items)
             {
                 result.Add(item.ToTaxObject());
@@ -70,7 +70,7 @@ namespace ShopProject.Services.Modules.Mapping.TaxObject
             return result;
         }
 
-        public static IEnumerable<TaxObjectModel> ToTaxObjectModel(this IEnumerable<ShopProject.Model.Domain.TaxObject.TaxObject> items)
+        public static IEnumerable<TaxObjectModel> ToTaxObjectModel(this IEnumerable<Model.Domain.TaxObject.TaxObject> items)
         {
             var result = new List<TaxObjectModel>();
             foreach (var item in items)
@@ -79,7 +79,7 @@ namespace ShopProject.Services.Modules.Mapping.TaxObject
             }
             return result;
         }
-        public static IEnumerable<TaxObjectSelectItemModel> ToTaxObjectSelctedItemModel(this IEnumerable<ShopProject.Model.Domain.TaxObject.TaxObject> items)
+        public static IEnumerable<TaxObjectSelectItemModel> ToTaxObjectSelctedItemModel(this IEnumerable<Model.Domain.TaxObject.TaxObject> items)
         {
             var result = new List<TaxObjectSelectItemModel>();
             foreach (var item in items)
@@ -88,9 +88,9 @@ namespace ShopProject.Services.Modules.Mapping.TaxObject
             }
             return result;
         }
-        public static IEnumerable<ShopProject.Model.Domain.TaxObject.TaxObject> ToTaxObjectModel(this IEnumerable<TaxObjectSelectItemModel> items)
+        public static IEnumerable<Model.Domain.TaxObject.TaxObject> ToTaxObjectModel(this IEnumerable<TaxObjectSelectItemModel> items)
         {
-            var result = new List<ShopProject.Model.Domain.TaxObject.TaxObject>();
+            var result = new List<Model.Domain.TaxObject.TaxObject>();
             foreach (var item in items)
             {
                 result.Add(item.TaxObject.ToTaxObject());

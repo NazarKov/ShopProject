@@ -1,17 +1,15 @@
-﻿
-
-namespace ShopProject.Services.Integration.SMTPService
+﻿namespace ShopProject.Services.Integration.SMTPService
 {
     public class SMTPController
     {
-        private readonly string SenderEmailGmail = "nazar.korniychuk523@gmail.com";
-        private readonly string SenderEmailUkrNet = "nazar.korniychuk@ukr.net";
+        private readonly string SenderEmailGmail = " ";
+        private readonly string SenderEmailUkrNet = " ";
 
-        private readonly string SenderPasswordGmail = "juswaybmujtcpfuy";
-        private readonly string SenderPasswordUkrNet = "MajaNVcpP96MWfyj";
+        private readonly string SenderPasswordGmail = " ";
+        private readonly string SenderPasswordUkrNet = " ";
 
-        private readonly string SMTPGmail = "smtp.gmail.com";
-        private readonly string SMTPUkrNet = "smtp.ukr.net";
+        private readonly string SMTPGmail = " ";
+        private readonly string SMTPUkrNet = " ";
 
 
         private readonly int[] PortGmail = { 25, 465, 587 };

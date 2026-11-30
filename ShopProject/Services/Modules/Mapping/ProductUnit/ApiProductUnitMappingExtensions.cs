@@ -1,5 +1,5 @@
 ﻿using ShopProject.Model.Enum;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.ProductUnit;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.ProductUnit;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +10,7 @@ namespace ShopProject.Services.Modules.Mapping.ProductUnit
 {
     public static class ApiProductUnitMappingExtensions
     {
-        public static CreateProductUnitDto ToCreateProductUnitDto(this ShopProject.Model.Domain.ProductUnit.ProductUnit item)
+        public static CreateProductUnitDto ToCreateProductUnitDto(this Model.Domain.ProductUnit.ProductUnit item)
         {
             return new CreateProductUnitDto()
             {
@@ -20,7 +20,7 @@ namespace ShopProject.Services.Modules.Mapping.ProductUnit
                 Number = item.Number,
             };
         }
-        public static UpdateProductUnitDto ToUpdateProductUnitDto(this ShopProject.Model.Domain.ProductUnit.ProductUnit item)
+        public static UpdateProductUnitDto ToUpdateProductUnitDto(this Model.Domain.ProductUnit.ProductUnit item)
         {
             return new UpdateProductUnitDto()
             {
@@ -31,9 +31,9 @@ namespace ShopProject.Services.Modules.Mapping.ProductUnit
                 Number = item.Number,
             };
         }
-        public static ShopProject.Model.Domain.ProductUnit.ProductUnit ToProductUnit(this ProductUnitDto item)
+        public static Model.Domain.ProductUnit.ProductUnit ToProductUnit(this ProductUnitDto item)
         {
-            return new ShopProject.Model.Domain.ProductUnit.ProductUnit()
+            return new Model.Domain.ProductUnit.ProductUnit()
             {
                 ID = item.ID,
                 ShortNameUnit = item.ShortNameUnit,
@@ -42,9 +42,9 @@ namespace ShopProject.Services.Modules.Mapping.ProductUnit
                 Number = item.Number,
             };
         }
-        public static IEnumerable<ShopProject.Model.Domain.ProductUnit.ProductUnit> ToProductUnit(this IEnumerable<ProductUnitDto> items) 
+        public static IEnumerable<Model.Domain.ProductUnit.ProductUnit> ToProductUnit(this IEnumerable<ProductUnitDto> items) 
         {
-            var result = new List<ShopProject.Model.Domain.ProductUnit.ProductUnit>();
+            var result = new List<Model.Domain.ProductUnit.ProductUnit>();
             foreach (var item in items) 
             {
                 result.Add(ToProductUnit(item));

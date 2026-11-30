@@ -27,6 +27,7 @@ namespace ShopProjectWebServer.DataBase.DataBaseSQLAccessLayer.Context
         public IMediaAccessControlTableAccess MediaAccessControlTable { get; set; }
         public IWorkingShiftTableAccess WorkingShiftTable { get; set; }
         public ISignatureKeyTableAccess SignatureKeyTable { get; set; }
+        public IStickerTemplateTableAccess StickerTemplatesTable { get; set; }
 
         private readonly ContextDataBase _contextDataBase;
 
@@ -48,6 +49,7 @@ namespace ShopProjectWebServer.DataBase.DataBaseSQLAccessLayer.Context
             DiscountTable = new DiscountTableAccess(_contextDataBase);
             GiftCertificatesTable = new GiftCertificatesTableAccess(_contextDataBase);
             SignatureKeyTable = new SignatureKeyTableAccess(_contextDataBase);
+            StickerTemplatesTable = new StickerTemplateTableAccess(_contextDataBase);
         } 
     }
 }

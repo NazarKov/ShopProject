@@ -1,17 +1,16 @@
 ﻿using Azure;
-using ShopProject.Model.Integration.Monitoring.WebServer;
-using ShopProject.Services.Infrastructure.Monitoring.WebServerStatus.Interface;
-using ShopProject.Services.Integration.Network.Network.Interface;
-using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.ControlWebServer;
-using ShopProject.Services.Integration.Network.WebServerApi.Interface;
-using ShopProject.Services.Modules.Common;
-using ShopProject.Services.Modules.Mapping.ControlWebServer;
-using ShopProject.Services.Modules.Mapping.OperaionResult;
+using ShopProject.Model.Integration.Monitoring.WebServer; 
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ShopProject.Services.Infrastructure.Monitoring.WebServerStatus.Interface;
+using ShopProject.Services.Integration.Network.Network.Interface;
+using ShopProject.Services.Integration.Network.WebServerApi.Interface;
+using ShopProject.Services.Modules.Common;
+using ShopProject.Services.Modules.Mapping.ControlWebServer;
+using ShopProject.Services.Modules.Mapping.OperaionResult;
 
 namespace ShopProject.Services.Infrastructure.Monitoring.WebServerStatus
 {

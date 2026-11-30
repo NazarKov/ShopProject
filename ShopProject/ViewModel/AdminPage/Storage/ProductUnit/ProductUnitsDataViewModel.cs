@@ -5,12 +5,6 @@ using ShopProject.Infrastructure.Mvvm.Interface;
 using ShopProject.Model.Domain.Paginator;
 using ShopProject.Model.Enum;
 using ShopProject.Model.UI.ProductUnit;
-using ShopProject.Services.Infrastructure.Mediator;
-using ShopProject.Services.Modules.Common;
-using ShopProject.Services.Modules.Common.Interface;
-using ShopProject.Services.Modules.Control.Interface;
-using ShopProject.Services.Modules.Domain.ProductUnit.Interface;
-using ShopProject.Services.Modules.Mapping.ProductUnit;
 using ShopProject.View.AdminPage.Storage.ProductUnit;
 using ShopProject.ViewModel.StoragePage.ProductUnitPage;
 using System;
@@ -22,6 +16,12 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using ShopProject.Services.Infrastructure.Mediator;
+using ShopProject.Services.Modules.Common.Interface;
+using ShopProject.Services.Modules.Common;
+using ShopProject.Services.Modules.Control.Interface;
+using ShopProject.Services.Modules.Domain.ProductUnit.Interface;
+using ShopProject.Services.Modules.Mapping.ProductUnit;
 
 namespace ShopProject.ViewModel.AdminPage.Storage.ProductUnit
 {

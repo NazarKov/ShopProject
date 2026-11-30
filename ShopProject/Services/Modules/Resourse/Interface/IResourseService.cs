@@ -1,6 +1,6 @@
 ﻿using ShopProject.Model.Domain.User;
 using ShopProject.Model.Domain.WorkingShift;
-using ShopProject.Services.Modules.Common; 
+using ShopProject.Services.Modules.Common;
 using System.Threading.Tasks;
 
 namespace ShopProject.Services.Modules.Resourse.Interface

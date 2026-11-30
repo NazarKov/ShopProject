@@ -2,10 +2,7 @@
 using ShopProjectDataBase.Context;
 using ShopProjectDataBase.Entities;
 using ShopProjectDataBase.Helper; 
-using ShopProjectWebServer.DataBase.Interface.EntityInterface; 
-using System.Linq;
-using System.Linq.Expressions;
-using System.Threading.Tasks;
+using ShopProjectWebServer.DataBase.Interface.EntityInterface;  
 
 namespace ShopProjectWebServer.DataBase.DataBaseSQLAccessLayer.Entity
 {
@@ -125,13 +122,37 @@ namespace ShopProjectWebServer.DataBase.DataBaseSQLAccessLayer.Entity
             ProductEntity item;
             if (product.Code != null && product.Code != string.Empty)
             {
-                item = _contextDataBase.Products.FirstOrDefault(i => i.Code == product.Code);
+                item = _contextDataBase.Products.First(i => i.Code == product.Code);
             }
             else
             {
-                item = _contextDataBase.Products.FirstOrDefault(p=>p.ID == product.ID);
+                item = _contextDataBase.Products.First(p=>p.ID == product.ID);
             }
+            UpdateParameter(item, nameParameter, valueParameter);
 
+            await _contextDataBase.SaveChangesAsync();
+        }
+        public async Task UpdateParameterRangeAsync(IEnumerable<ProductEntity> products , string nameParameter , object valueParameter)
+        {
+            ProductEntity item;
+            foreach(var product in products)
+            {
+                if (product.Code != null && product.Code != string.Empty)
+                {
+                    item = _contextDataBase.Products.First(i => i.Code == product.Code);
+                }
+                else
+                {
+                    item = _contextDataBase.Products.First(p => p.ID == product.ID);
+                }
+                UpdateParameter(item, nameParameter, valueParameter);
+            }  
+            await _contextDataBase.SaveChangesAsync();
+        }
+
+
+        private void UpdateParameter(ProductEntity item,string nameParameter,object valueParameter)
+        {
             switch (nameParameter)
             {
                 case nameof(item.Count):
@@ -147,12 +168,12 @@ namespace ShopProjectWebServer.DataBase.DataBaseSQLAccessLayer.Entity
                         {
                             case TypeStatusProduct.OutStock:
                                 {
-                                    item.OutStockAt = new DateTimeOffset();
+                                    item.OutStockAt = DateTime.Now;
                                     break;
                                 }
                             case TypeStatusProduct.Archived:
                                 {
-                                    item.ArhivedAt = new DateTimeOffset();
+                                    item.ArhivedAt = DateTime.Now;
                                     break;
                                 }
                             default:
@@ -167,7 +188,6 @@ namespace ShopProjectWebServer.DataBase.DataBaseSQLAccessLayer.Entity
                         break;
                     }
             }
-            await _contextDataBase.SaveChangesAsync();
         }
 
         public void Delete(ProductEntity item)
@@ -218,7 +238,7 @@ namespace ShopProjectWebServer.DataBase.DataBaseSQLAccessLayer.Entity
 
         public IEnumerable<ProductEntity> GetByNameAndStatus(string name, TypeStatusProduct status)
         {
-            IQueryable<ProductEntity> query = _contextDataBase.Products.Include(c => c.CodeUKTZED)
+            IQueryable<ProductEntity> query = _contextDataBase.Products.OrderBy(i=>i.CreatedAt).Include(c => c.CodeUKTZED)
                     .Include(u => u.Unit)
                     .Include(d => d.Discount)
                     .AsNoTracking();

@@ -152,7 +152,30 @@ namespace ShopProjectWebServer.Api.Controller.DataBaseController
                 return BadRequest(ApiResponse<string>.Fail(ex.Message));
             }
         }
-         
+        [Authorize(AuthenticationSchemes = "ApiAuthorization")]
+        [HttpPost("UpdateParameterRange")]
+        public async Task<IActionResult> UpdateParameterRange([FromQuery] string parameter, [FromQuery] string value, IEnumerable<UpdateProductDto> products)
+        {
+            try
+            { 
+                var result = await _service.UpdateParameterRangeAsync(parameter, value, products.ToProduct());
+
+                if (result.IsSuccess)
+                {
+                    return Ok(ApiResponse<bool>.Ok(true));
+                }
+                else
+                {
+                    return Ok(ApiResponse<bool>.Fail(result.ErrorMessage, Enum.Parse<ErrorType>(result.ErrorType.ToString()), Enum.Parse<ErrorSource>(result.Source.ToString())));
+                }
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ApiResponse<string>.Fail(ex.Message));
+            }
+        }
+
+
         [Authorize(AuthenticationSchemes = "ApiAuthorization")]
         [HttpPost("GetPageColumn")]
         public async Task<IActionResult> GetPageColumn(PaginatorDto<ProductDto,int> paginator)

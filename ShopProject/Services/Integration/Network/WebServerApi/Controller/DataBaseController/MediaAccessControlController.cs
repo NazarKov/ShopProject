@@ -1,6 +1,6 @@
 ﻿using ShopProject.Model.Domain.MediaAccessControl;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.MediaAccessControl;
 using ShopProject.Services.Integration.Network.WebServerApi.Common;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.MediaAccessControl;
 using ShopProject.Services.Modules.Mapping.MediaAccess;
 using System;
 using System.Net.Http;

@@ -25,6 +25,8 @@ namespace ShopProjectDataBase.Context
         public DbSet<OperationsRecorderEntity> OperationsRecorders { get; set; } 
         public DbSet<ElectronicSignatureKey> ElectronicSignatureKeys { get; set; }
         public DbSet<MediaAccessControlEntity> MediaAccessControls { get; set; }
+
+        public DbSet<StickerTemplateEntity> StickerTemplates { get; set; }
         public ContextDataBase() { }
 
         public ContextDataBase(DbContextOptions<ContextDataBase> options) : base(options) { }

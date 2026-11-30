@@ -1,9 +1,9 @@
 ﻿using ShopProject.Model.Domain.Setting;
 using ShopProject.Model.Exceptions;
 using ShopProject.Services.Integration.Network.WebServerApi.Interface;
-using ShopProject.Services.Modules.NetworkUrlScanner.Interface;
+using ShopProject.Services.Modules.NetworkUrlManager.Interface;
 using ShopProject.Services.Modules.Setting.Interface;
-using System; 
+using System;
 using System.Threading.Tasks;
 
 namespace ShopProject.Services.Modules.NetworkUrlManager

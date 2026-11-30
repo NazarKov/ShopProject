@@ -1,7 +1,7 @@
-﻿using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.Product;
-using ShopProject.Services.Integration.Network.WebServerApi.Common;
-using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.Paginator; 
-using System.Collections.Generic; 
+﻿using ShopProject.Services.Integration.Network.WebServerApi.Common;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.Paginator;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.Product;
+using System.Collections.Generic;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
@@ -36,14 +36,21 @@ namespace ShopProject.Services.Integration.Network.WebServerApi.Controller.DataB
         {
             var content = JsonSerializer.Serialize(product);
             HttpContent httpContent = new StringContent(content, Encoding.UTF8, "application/json");
-            return await SendHttpRequest.SendAsync<bool>(() => _httpClient.PostAsync($"/api/Product/UpdateRange", httpContent)); 
+            return await SendHttpRequest.SendAsync<bool>(() => _httpClient.PostAsync($"/api/Product/UpdateRange", httpContent));
         }
 
         public async Task<ApiResponse<bool>> UpdateParameter(string parameter, object value, UpdateProductDto product)
         {
             var content = JsonSerializer.Serialize(product);
             HttpContent httpContent = new StringContent(content, Encoding.UTF8, "application/json");
-            return await SendHttpRequest.SendAsync<bool>(() => _httpClient.PostAsync($"/api/Product/UpdateParameter?parameter={parameter}&value={value.ToString()}", httpContent)); 
+            return await SendHttpRequest.SendAsync<bool>(() => _httpClient.PostAsync($"/api/Product/UpdateParameter?parameter={parameter}&value={value.ToString()}", httpContent));
+        }
+
+        public async Task<ApiResponse<bool>> UpdateParameterRange(string parameter, object value, IEnumerable<UpdateProductDto> products)
+        {
+            var content = JsonSerializer.Serialize(products);
+            HttpContent httpContent = new StringContent(content, Encoding.UTF8, "application/json");
+            return await SendHttpRequest.SendAsync<bool>(() => _httpClient.PostAsync($"/api/Product/UpdateParameterRange?parameter={parameter}&value={value.ToString()}", httpContent));
         }
 
         public async Task<ApiResponse<PaginatorDto<ProductDto, int>>> GetPageColumn(PaginatorDto<ProductDto, int> paginator)

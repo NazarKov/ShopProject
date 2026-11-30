@@ -13,14 +13,14 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace ShopProject.View.Common.Setting
+namespace ShopProject.View.Common.Main.MainComponent.Loading
 {
     /// <summary>
-    /// Interaction logic for SettingPrintingStickerView.xaml
+    /// Interaction logic for LoadingView.xaml
     /// </summary>
-    public partial class SettingPrintingStickerView : Page
+    public partial class LoadingView : Page
     {
-        public SettingPrintingStickerView()
+        public LoadingView()
         {
             InitializeComponent();
         }

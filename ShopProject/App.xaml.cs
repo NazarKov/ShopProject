@@ -1,5 +1,5 @@
 ﻿using ShopProject.Extensions.FactoryExtensions;
-using ShopProject.Infrastructure.CompositionRoot; 
+using ShopProject.Infrastructure.CompositionRoot;
 using ShopProject.Services.Modules.Resourse.Interface;
 using ShopProject.View.Common.Main;
 using ShopProject.ViewModel.Common.Main;

@@ -1,6 +1,6 @@
-﻿using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.ProductUnit;
-using ShopProject.Services.Integration.Network.WebServerApi.Common;
-using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.Paginator; 
+﻿using ShopProject.Services.Integration.Network.WebServerApi.Common;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.Paginator;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.ProductUnit;
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Text;
@@ -15,8 +15,7 @@ namespace ShopProject.Services.Integration.Network.WebServerApi.Controller.DataB
         public ProductUnitController(HttpClient httpClient)
         {
             _httpClient = httpClient; 
-        }
-
+        } 
         public async Task<ApiResponse<ProductUnitDto>> Add(CreateProductUnitDto unit)
         {
             var content = JsonSerializer.Serialize(unit);

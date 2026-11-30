@@ -8,14 +8,16 @@ using ShopProject.ViewModel.AdminPage.Storage.Product;
 using ShopProject.ViewModel.AdminPage.Storage.ProductCodeUKTZED;
 using ShopProject.ViewModel.AdminPage.Storage.ProductUnit;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 
 namespace ShopProject.ViewModel.AdminPage.Storage
 {
-    internal class StorageViewModel : ViewModel<StorageViewModel>, IViewModelLoadResourse
+    internal class StorageViewModel : ViewModel<StorageViewModel>, IViewModelLoadResourse , IViewModelRefresh
     {
+        private bool _isInitialized;
         public StorageViewModel()
         {
             _tabs = new ObservableCollection<TabItem>();
@@ -45,8 +47,14 @@ namespace ShopProject.ViewModel.AdminPage.Storage
         }
 
 
-        public Task LoadResourse()
+        public async Task LoadResourse()
         {
+            if (_isInitialized)
+            {
+                await RefreshAsync();
+                return;
+            }
+
             if(Tabs.Count == 0)
             {
                 Tabs.Add(new TabItem() { Header = "Товари", Content = new Frame() { Content = App.Container.GetViewWithViewModel<ProductsDataView, ProductsDataViewModel>() }, });
@@ -54,6 +62,14 @@ namespace ShopProject.ViewModel.AdminPage.Storage
                 Tabs.Add(new TabItem() { Header = "Коди УКТЗЕД", Content = new Frame() { Content = App.Container.GetViewWithViewModel<ProductCodesUKTZEDDataView, ProductCodeUKTZEDDataViewModel>() }, });
             }
             SelectedTabItem = 0;
+            _isInitialized = true; 
+        }
+
+        public Task RefreshAsync()
+        {
+            Tabs.ElementAt(0).Content = App.Container.GetViewWithViewModel<ProductsDataView, ProductsDataViewModel>();
+            Tabs.ElementAt(1).Content = App.Container.GetViewWithViewModel<ProductUnitsDataView, ProductUnitsDataViewModel>();
+            Tabs.ElementAt(2).Content = App.Container.GetViewWithViewModel<ProductCodesUKTZEDDataView, ProductCodeUKTZEDDataViewModel>();
             return Task.CompletedTask;
         }
     }

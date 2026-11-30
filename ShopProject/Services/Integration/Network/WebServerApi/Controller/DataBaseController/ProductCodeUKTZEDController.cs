@@ -1,7 +1,7 @@
-﻿using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.ProductCodeUKTZED;
-using ShopProject.Services.Integration.Network.WebServerApi.Common;
-using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.Paginator;  
-using System.Collections.Generic; 
+﻿using ShopProject.Services.Integration.Network.WebServerApi.Common;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.Paginator;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.ProductCodeUKTZED;
+using System.Collections.Generic;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;

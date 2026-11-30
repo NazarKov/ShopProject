@@ -1,13 +1,13 @@
-﻿using ShopProject.Model.Enum; 
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.User;
+﻿using ShopProject.Model.Enum;
 using ShopProject.Services.Integration.Network.WebServerApi.Common;
-using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.Paginator; 
-using System; 
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.Paginator;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.User;
+using System;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
-using System.Text.Json; 
-using System.Threading.Tasks; 
+using System.Text.Json;
+using System.Threading.Tasks;
 
 namespace ShopProject.Services.Integration.Network.WebServerApi.Controller.DataBaseController
 {

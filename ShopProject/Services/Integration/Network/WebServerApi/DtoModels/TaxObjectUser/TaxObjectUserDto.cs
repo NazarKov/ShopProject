@@ -1,8 +1,8 @@
-﻿using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.OperationRecorder;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.User;
-using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.TaxObject;  
-using System.Collections.Generic; 
-using System.Text.Json.Serialization; 
+﻿using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.OperationRecorder;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.TaxObject;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.User;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace ShopProject.Services.Integration.Network.WebServerApi.DtoModels.TaxObjectUser
 {

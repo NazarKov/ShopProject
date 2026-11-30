@@ -1,6 +1,6 @@
 ﻿using ShopProject.Model.Domain.Operation;
 using ShopProject.Model.Enum;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.Operation;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.Operation;
 using ShopProject.Services.Modules.Mapping.MediaAccess;
 using System;
 using System.Collections.Generic;
@@ -12,7 +12,7 @@ namespace ShopProject.Services.Modules.Mapping.Operation
 {
     public static class ApiOperationMappingExtensions
     {
-        public static CreateOperationDto ToCreateOperationDto(this ShopProject.Model.Domain.Operation.Operation operation)
+        public static CreateOperationDto ToCreateOperationDto(this Model.Domain.Operation.Operation operation)
         {
             var result = new CreateOperationDto()
             {
@@ -41,9 +41,9 @@ namespace ShopProject.Services.Modules.Mapping.Operation
             result.TypeOperation = (int)operation.TypeOperation;
             return result;
         }
-        public static ShopProject.Model.Domain.Operation.Operation ToOperation(this OperationDto operation)
+        public static Model.Domain.Operation.Operation ToOperation(this OperationDto operation)
         {
-            var result = new ShopProject.Model.Domain.Operation.Operation()
+            var result = new Model.Domain.Operation.Operation()
             {
                 FiscalServerId = operation.FiscalServerId,
                 BuyersAmount = operation.BuyersAmount,

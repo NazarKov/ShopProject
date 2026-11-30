@@ -1,8 +1,7 @@
 ﻿using ShopProject.Model.Enum;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.ObjectOwner;
 using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.TaxObject;
 using System;
-using System.Collections.Generic; 
+using System.Collections.Generic;
 using TaxObjectModel = ShopProject.Model.Domain.TaxObject.TaxObject;
 
 namespace ShopProject.Services.Modules.Mapping.TaxObject

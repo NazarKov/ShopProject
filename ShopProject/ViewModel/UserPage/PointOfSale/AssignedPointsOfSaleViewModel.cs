@@ -4,17 +4,17 @@ using ShopProject.Model.Enum;
 using ShopProject.Model.Navigation;
 using ShopProject.Model.UI.OperationRecorder;
 using ShopProject.Model.UI.PointOfSale;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
 using ShopProject.Services.Infrastructure.Mediator;
 using ShopProject.Services.Modules.Control.Interface;
 using ShopProject.Services.Modules.Domain.PoinOfSale.TaxObject.Interface;
 using ShopProject.Services.Modules.Mapping.OperationRecorder;
 using ShopProject.Services.Modules.Mapping.TaxObject;
 using ShopProject.Services.Modules.Mapping.TaxObjectUser;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Input;
 
 namespace ShopProject.ViewModel.UserPage.PointOfSale
 {

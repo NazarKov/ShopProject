@@ -1,5 +1,5 @@
-﻿using System; 
-using System.Net.Http; 
+﻿using System;
+using System.Net.Http;
 using System.Threading.Tasks;
 
 namespace ShopProject.Services.Integration.Network.WebServerApi.Common

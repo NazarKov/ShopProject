@@ -1,4 +1,4 @@
-﻿using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.SignatureKey;
+﻿using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.SignatureKey;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,7 +6,7 @@ using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
-namespace ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.User
+namespace ShopProject.Services.Integration.Network.WebServerApi.DtoModels.User
 {
     public class UserDto
     {

@@ -2,7 +2,10 @@
 using ShopProject.Infrastructure.Mvvm.Interface;
 using ShopProject.Services.Infrastructure.Mediator;
 using ShopProject.View.Common.Setting;
-using ShopProject.ViewModel.SettingPage;
+using ShopProject.View.Common.Setting.Printing;
+using ShopProject.View.Common.Setting.Printing.Sticker;
+using ShopProject.ViewModel.Common.Setting.Printing;
+using ShopProject.ViewModel.Common.Setting.Printing.Sticker;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -62,8 +65,16 @@ namespace ShopProject.ViewModel.Common.Setting
         {
             SafeExecute(() => {
                 PageSetting = App.Container.GetViewWithViewModel<SettingProfileView,SettingProfileViewModel>();
-            });  
+                InitButton();
+            });
             return Task.CompletedTask;
         }
+
+        private void InitButton()
+        {
+            MediatorService.AddNavigation(ShopProject.Model.Navigation.NavigationButton.ExitSettingStickerPage, () => { PageSetting = App.Container.GetViewWithViewModel<SettingPrintingStickerView, SettingPrintingStickerViewModel>(); });
+            MediatorService.AddNavigation(ShopProject.Model.Navigation.NavigationButton.RedirectToSettingStickerPage, () => { PageSetting = App.Container.GetViewWithViewModel<SettingStickerView, SettingStickerViewModel>(); });
+        }
+
     }
 }

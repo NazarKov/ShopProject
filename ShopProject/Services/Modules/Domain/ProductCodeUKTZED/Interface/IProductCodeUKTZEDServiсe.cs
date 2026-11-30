@@ -1,8 +1,8 @@
-﻿using ShopProject.Model.Domain.Paginator; 
-using ShopProject.Model.Enum; 
-using ShopProject.Services.Modules.Common; 
-using System.Collections.Generic; 
-using System.Threading.Tasks; 
+﻿using ShopProject.Model.Domain.Paginator;
+using ShopProject.Model.Enum;
+using ShopProject.Services.Modules.Common;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using ProductCodeUKTZEDModel = ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED;
 
 namespace ShopProject.Services.Modules.Domain.ProductCodeUKTZED.Interface
@@ -19,8 +19,8 @@ namespace ShopProject.Services.Modules.Domain.ProductCodeUKTZED.Interface
 
 
 
-        public Task<IEnumerable<ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED>> GetFromSession();
-        public void SetOnSession(ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED item);
-        public ShopProject.Model.Domain.ProductCodeUKTZED.ProductCodeUKTZED GetProductCodeUKTZEDFromSession();
+        public Task<IEnumerable<ProductCodeUKTZEDModel>> GetFromSession();
+        public void SetOnSession(ProductCodeUKTZEDModel item);
+        public ProductCodeUKTZEDModel GetProductCodeUKTZEDFromSession();
     }
 }

@@ -8,7 +8,7 @@ using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ShopProject.Services.Integration.Network.ShopProjectWebServerApi
+namespace ShopProject.Services.Integration.Network.WebServerApi
 {
     public class MainDataBaseFacade : IMainDataBaseFacade
     { 
@@ -27,8 +27,8 @@ namespace ShopProject.Services.Integration.Network.ShopProjectWebServerApi
         public SignatureKeyController SignatureKeyController { get; private set; }
         public DiscountController DiscountController { get; private set; } 
         public GiftCertificatesController GiftCertificatesController { get; private set; }
-
         public BootStrapController BootStrapController { get; private set; }
+        public StickerTemplateController StickerTemplateController { get; private set; }
         public MainDataBaseFacade(HttpClient client)
         { 
             UserController = new UserController(client);
@@ -47,6 +47,7 @@ namespace ShopProject.Services.Integration.Network.ShopProjectWebServerApi
             DiscountController = new DiscountController(client);
             GiftCertificatesController = new GiftCertificatesController(client);
             BootStrapController = new BootStrapController(client);
+            StickerTemplateController = new StickerTemplateController(client);
         }
     }
 }

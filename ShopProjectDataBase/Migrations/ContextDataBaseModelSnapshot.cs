@@ -408,6 +408,23 @@ namespace ShopProjectDataBase.Migrations
                     b.ToTable("Units");
                 });
 
+            modelBuilder.Entity("ShopProjectDataBase.Entities.StickerTemplateEntity", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("StickerTemplates");
+                });
+
             modelBuilder.Entity("ShopProjectDataBase.Entities.TaxObjectEntity", b =>
                 {
                     b.Property<Guid>("ID")

@@ -3,13 +3,13 @@ using ShopProject.Model.Domain.TaxObject;
 using ShopProject.Model.Domain.TaxObjectUser;
 using ShopProject.Model.Enum;
 using ShopProject.Model.UI.TaxObject;
-using ShopProject.Services.Modules.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using TaxObjectModel = ShopProject.Model.Domain.TaxObject.TaxObject;
+using ShopProject.Services.Modules.Common;
 
 namespace ShopProject.Services.Modules.Domain.PoinOfSale.TaxObject.Interface
 {
@@ -22,8 +22,8 @@ namespace ShopProject.Services.Modules.Domain.PoinOfSale.TaxObject.Interface
         public Task<OperationResult<IEnumerable<TaxObjectModel>>> AddRange(IEnumerable<TaxObjectModel> taxObjects);
         public Task<OperationResult<IEnumerable<TaxObjectModel>>> GetTaxServer(string pathFile, string passwordKey);
 
-        public Task<OperationResult<bool>> AddBindingOperationRecorderToTaxObject(Guid idTaxObject, IEnumerable<ShopProject.Model.Domain.OperationRecorder.OperationRecorder> operationRecorders);
-        public Task<OperationResult<bool>> AddBindingUserToTaxObject(Guid idTaxObject, IEnumerable<ShopProject.Model.Domain.User.User> users); 
+        public Task<OperationResult<bool>> AddBindingOperationRecorderToTaxObject(Guid idTaxObject, IEnumerable<Model.Domain.OperationRecorder.OperationRecorder> operationRecorders);
+        public Task<OperationResult<bool>> AddBindingUserToTaxObject(Guid idTaxObject, IEnumerable<Model.Domain.User.User> users); 
         public Task<OperationResult<bool>> UpdateParameter(string parameter, object value, TaxObjectModel item);
 
 
@@ -31,7 +31,7 @@ namespace ShopProject.Services.Modules.Domain.PoinOfSale.TaxObject.Interface
         public TaxObjectModel GetBindingTaxObjectOnSession();
 
         public Task<OperationResult<IEnumerable<TaxObjectUser>>> GetTaxObjectsAssignedUser();
-        public void SetPoinOfSaleOnSession(TaxObjectModel taxObject, ShopProject.Model.Domain.OperationRecorder.OperationRecorder operationRecorder);
+        public void SetPoinOfSaleOnSession(TaxObjectModel taxObject, Model.Domain.OperationRecorder.OperationRecorder operationRecorder);
          
     }
 }

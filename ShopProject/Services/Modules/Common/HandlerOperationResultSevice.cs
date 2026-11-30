@@ -1,6 +1,7 @@
 ﻿using ShopProject.Services.Infrastructure.Mediator;
+using ShopProject.Services.Modules.Common.Enum;
 using ShopProject.Services.Modules.Common.Interface;
-using System; 
+using System;
 using System.Threading.Tasks;
 using System.Windows;
 
@@ -12,7 +13,7 @@ namespace ShopProject.Services.Modules.Common
         {
             switch (result.ErrorType)
             {
-                case Services.Modules.Common.Enum.ErrorType.Unauthorized:
+                case ErrorType.Unauthorized:
                     {
                         await MediatorService.ExecuteEventAsync("ErrorUnAuthorization");
                         Application.Current.Dispatcher.Invoke(() => {

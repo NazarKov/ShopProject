@@ -1,7 +1,7 @@
 ﻿using System.Windows.Input;
-using ShopProject.Model.Navigation; 
-using ShopProject.Services.Infrastructure.Mediator;
+using ShopProject.Model.Navigation;
 using ShopProject.Infrastructure.Mvvm;
+using ShopProject.Services.Infrastructure.Mediator;
 
 namespace ShopProject.ViewModel.Common.Start
 {

@@ -1,5 +1,5 @@
-﻿using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.Discount;
-using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.Product;
+﻿using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.Discount;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.Product;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +7,7 @@ using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
-namespace ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.Operation
+namespace ShopProject.Services.Integration.Network.WebServerApi.DtoModels.Operation
 {
     public class OperationІnformationDto
     {

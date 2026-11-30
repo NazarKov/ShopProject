@@ -1,5 +1,5 @@
 ﻿using ShopProject.Model.Domain.User;
-using ShopProject.Services.Modules.Common; 
+using ShopProject.Services.Modules.Common;
 using System.Threading.Tasks;
 
 namespace ShopProject.Services.Modules.Main.Interface

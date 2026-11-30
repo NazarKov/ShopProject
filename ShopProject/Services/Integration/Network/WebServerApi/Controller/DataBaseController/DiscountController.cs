@@ -1,5 +1,5 @@
-﻿using ShopProject.Services.Integration.Network.ShopProjectWebServerApi.DtoModels.Discount;
-using ShopProject.Services.Integration.Network.WebServerApi.Common;  
+﻿using ShopProject.Services.Integration.Network.WebServerApi.Common;
+using ShopProject.Services.Integration.Network.WebServerApi.DtoModels.Discount;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;

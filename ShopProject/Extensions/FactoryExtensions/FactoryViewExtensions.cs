@@ -15,6 +15,8 @@ using ShopProject.View.Common.Main;
 using ShopProject.View.Common.Main.MainComponent.DeviceStatus;
 using ShopProject.View.Common.Main.MainComponent.LostConnection;
 using ShopProject.View.Common.Setting;
+using ShopProject.View.Common.Setting.Printing;
+using ShopProject.View.Common.Setting.Printing.Sticker;
 using ShopProject.View.Common.Start;
 using ShopProject.View.HomePage.HomePageComponent;
 using ShopProject.View.Integration.Printing;
@@ -65,6 +67,8 @@ namespace ShopProject.Extensions.FactoryExtensions
             factory.Register<SettingPrintingCheckView>(()=>new SettingPrintingCheckView());
             factory.Register<SettingPrintingStickerView>(()=>new SettingPrintingStickerView());
             factory.Register<SettingPointOfSaleView>(()=>new SettingPointOfSaleView());
+
+            factory.Register<SettingStickerView>(()=>new SettingStickerView());
 
             factory.Register<SettingView>(()=>new SettingView());
             

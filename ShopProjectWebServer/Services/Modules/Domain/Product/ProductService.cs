@@ -5,8 +5,7 @@ using ShopProjectWebServer.Models.Domain.Product;
 using ShopProjectWebServer.Services.Common;
 using ShopProjectWebServer.Services.Common.Enum; 
 using ShopProjectWebServer.Services.Modules.Domain.Product.Interface;
-using ShopProjectWebServer.Services.Modules.Mapping.Product;
-using System.Threading.Tasks;
+using ShopProjectWebServer.Services.Modules.Mapping.Product; 
 using ProductModel = ShopProjectWebServer.Models.Domain.Product.Product; 
 
 namespace ShopProjectWebServer.Services.Modules.Domain.Product
@@ -89,11 +88,25 @@ namespace ShopProjectWebServer.Services.Modules.Domain.Product
                 await _controller.DataBaseAccess.ProductTable.UpdateParameterAsync(product.ToProductEntity(), parameter, value);
                 return OperationResult<bool>.Success(true);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 return OperationResult<bool>.Fail(ex.Message, ErrorType.Server, ErrorSource.Database);
             }
         }
+
+        public async Task<OperationResult<bool>> UpdateParameterRangeAsync(string parameter, string value, IEnumerable<ProductModel> products)
+        {
+            try
+            {
+                await _controller.DataBaseAccess.ProductTable.UpdateParameterRangeAsync(products.ToProductEntity(), parameter, value);
+                return OperationResult<bool>.Success(true);
+            }
+            catch (Exception ex)
+            {
+                return OperationResult<bool>.Fail(ex.Message, ErrorType.Server, ErrorSource.Database);
+            }
+        }
+
         public async Task<OperationResult<bool>> UpdateRangeAsync(IEnumerable<ProductModel> product)
         {
             try

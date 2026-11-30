@@ -1,9 +1,9 @@
-﻿using ShopProject.Infrastructure.Mvvm.Command;
+﻿using ShopProject.Infrastructure.Mvvm.Command; 
 using ShopProject.Services.Infrastructure.Exception;
 using ShopProject.Services.Infrastructure.Exception.Interface;
-using ShopProject.Services.Infrastructure.Logging; 
+using ShopProject.Services.Infrastructure.Logging;
 using ShopProject.Services.Integration.Directory;
-using ShopProject.Services.Integration.File.BaseFile; 
+using ShopProject.Services.Integration.File.BaseFile;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ShopProject.Services.Infrastructure.Mediator 
+namespace ShopProject.Services.Infrastructure.Mediator
 {
     internal class MediatorEvent
     {

@@ -14,7 +14,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-namespace ShopProject.ViewModel.SettingPage
+namespace ShopProject.ViewModel.Common.Setting.Printing
 {
     internal class SettingPrintingCheckViewModel : ViewModel<SettingPrintingCheckViewModel> , IViewModelLoadResourse
     { 
@@ -58,9 +58,9 @@ namespace ShopProject.ViewModel.SettingPage
 
             FiscalCheck fiscalCheck = new FiscalCheck();
             fiscalCheck.CreateFisckalCheck(
-                new List<ShopProject.Model.Domain.Product.Product>() 
+                new List<Model.Domain.Product.Product>() 
                 {
-                    new ShopProject.Model.Domain.Product.Product()
+                    new Model.Domain.Product.Product()
                     {
                         NameProduct ="Товар 1",
                         Price = 100,
@@ -69,9 +69,9 @@ namespace ShopProject.ViewModel.SettingPage
                         Code = "1234567891234", 
                     }
                 },
-                new ShopProject.Model.Domain.Operation.Operation() { }, 
-                new ShopProject.Model.Domain.User.User() { }, 
-                new ShopProject.Model.Domain.OperationRecorder.OperationRecorder() { } , new ShopProject.Model.Domain.TaxObject.TaxObject(), PrinterFiscalChekSetting);
+                new Model.Domain.Operation.Operation() { }, 
+                new Model.Domain.User.User() { }, 
+                new Model.Domain.OperationRecorder.OperationRecorder() { } , new Model.Domain.TaxObject.TaxObject(), PrinterFiscalChekSetting);
 
 
             TemplatePrintingCheck = fiscalCheck.GetCheck();

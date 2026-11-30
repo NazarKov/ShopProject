@@ -15,7 +15,6 @@ using ShopProject.Services.Integration.Network.WebServerApi;
 using ShopProject.Services.Integration.Network.WebServerApi.Interface;
 using ShopProject.Services.Integration.Printing;
 using ShopProject.Services.Integration.Printing.Interface;
-using ShopProject.Services.Integration.PrintingService;
 using ShopProject.Services.Integration.Windows.WindowsService;
 using ShopProject.Services.Integration.Windows.WindowsService.Interface;
 using ShopProject.Services.Modules.Common;
@@ -34,6 +33,8 @@ using ShopProject.Services.Modules.Domain.ProductCodeUKTZED;
 using ShopProject.Services.Modules.Domain.ProductCodeUKTZED.Interface;
 using ShopProject.Services.Modules.Domain.ProductUnit;
 using ShopProject.Services.Modules.Domain.ProductUnit.Interface;
+using ShopProject.Services.Modules.Domain.StickerTemplate;
+using ShopProject.Services.Modules.Domain.StickerTemplate.Interface;
 using ShopProject.Services.Modules.Domain.Storage;
 using ShopProject.Services.Modules.Domain.Storage.Interface;
 using ShopProject.Services.Modules.Domain.User;
@@ -45,7 +46,7 @@ using ShopProject.Services.Modules.Main.Interface;
 using ShopProject.Services.Modules.Main.MainComponent.DeviceStatus;
 using ShopProject.Services.Modules.Main.MainComponent.DeviceStatus.Interface;
 using ShopProject.Services.Modules.NetworkUrlManager;
-using ShopProject.Services.Modules.NetworkUrlScanner.Interface;
+using ShopProject.Services.Modules.NetworkUrlManager.Interface;
 using ShopProject.Services.Modules.Resourse;
 using ShopProject.Services.Modules.Resourse.Interface;
 using ShopProject.Services.Modules.Session;
@@ -67,11 +68,12 @@ using ShopProject.ViewModel.Common.Main;
 using ShopProject.ViewModel.Common.Main.MainComponent.DeviceStatus;
 using ShopProject.ViewModel.Common.Main.MainComponent.LostConnection;
 using ShopProject.ViewModel.Common.Setting;
+using ShopProject.ViewModel.Common.Setting.Printing;
+using ShopProject.ViewModel.Common.Setting.Printing.Sticker;
 using ShopProject.ViewModel.Common.Start;
 using ShopProject.ViewModel.HomePage.HomePageComponent;
 using ShopProject.ViewModel.Integration.Printing;
 using ShopProject.ViewModel.Integration.Windows.Service;
-using ShopProject.ViewModel.SettingPage;
 using ShopProject.ViewModel.StoragePage.ProductCodeUKTZEDPage;
 using ShopProject.ViewModel.StoragePage.ProductUnitPage;
 using ShopProject.ViewModel.UserPage.PointOfSale;
@@ -118,6 +120,8 @@ namespace ShopProject.Extensions.FactoryExtensions
             factory.RegisterScoped<SettingPrintingStickerViewModel, SettingPrintingStickerViewModel>();
             factory.RegisterScoped<SettingPrintingCheckViewModel, SettingPrintingCheckViewModel>();
             factory.RegisterScoped<SettingPointOfSaleViewModel, SettingPointOfSaleViewModel>();
+
+            factory.RegisterScoped<SettingStickerViewModel, SettingStickerViewModel>();
 
             factory.RegisterScoped<SettingViewModel, SettingViewModel>();
 
@@ -182,6 +186,7 @@ namespace ShopProject.Extensions.FactoryExtensions
             factory.RegisterScoped<IHandlerOperationResultService,HandlerOperationResultSevice>();
             factory.RegisterScoped<IControlWindowService, ControlWindowService>();
             factory.RegisterScoped<IDeviceStatusService, DeviceStatusService>();
+            factory.RegisterScoped<IStickerTemplateService,StickerTemplateService>();
         }
     }
 }

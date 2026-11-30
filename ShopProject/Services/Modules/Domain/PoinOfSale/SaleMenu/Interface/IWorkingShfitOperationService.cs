@@ -1,11 +1,10 @@
 ﻿using ShopProject.Model.Domain.Operation;
 using ShopProject.Model.Domain.WorkingShift; 
-using ShopProject.Services.Modules.Common;
-using System;
-using System.Collections.Generic; 
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using WorkingShiftModel = ShopProject.Model.Domain.WorkingShift.WorkingShift;
 using ProductModel = ShopProject.Model.Domain.Product.Product;
+using ShopProject.Services.Modules.Common;
 namespace ShopProject.Services.Modules.Domain.PoinOfSale.SaleMenu.Interface
 {
     internal interface IWorkingShfitOperationService
